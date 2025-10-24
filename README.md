@@ -29,6 +29,13 @@ Objectifs du SRE :
         - Déploiement : Temps de démarrage (cold start)
         - Simplicité : Nombre de dépendances, taille de l’image Docker
 
+## Prometheus
+
+Avoir télécharger prometheus (https://prometheus.io/download/#prometheus)
+Pour le lancer : 
+```
+./prometheus --config.file=./fileConfig.yml
+```
 
 ## Grafana
 
