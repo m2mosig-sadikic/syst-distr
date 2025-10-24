@@ -22,6 +22,12 @@ Objectifs du SRE :
         
     - Application légère :\
     Efficience de l'application : combien de ressources consomme ton système pour un certain débit.
+        - CPU efficiency : CPU utilisé / message traité
+        - Mémoire	: RAM moyenne par worker ou pod
+        - Stockage : Espace disque utilisé par rapport au volume de données
+        - Densité	: Nombre de conteneurs par noeud Kubernetes
+        - Déploiement : Temps de démarrage (cold start)
+        - Simplicité : Nombre de dépendances, taille de l’image Docker
 
 
 ## Grafana
