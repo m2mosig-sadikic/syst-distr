@@ -10,14 +10,10 @@ A comprehensive React-based dashboard for analyzing flight data and airport stat
 ### Installation
 
 1. **Clone the repository**
-then:
-  ```bash
-   cd Flight Analyser-Frontend
+  cd Flight Analyser-Frontend
 
-2. Install dependencies
-  ```bash
+2. **Install dependencies**
   npm install
 
-3.Start the development server
-  ```bash
+3. **Start the development server**
   npm start
