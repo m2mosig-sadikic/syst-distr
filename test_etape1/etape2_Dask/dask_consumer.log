@@ -1,0 +1,1351 @@
+[2025-10-30 12:50:50] [INFO] MetricsAirports: 🛬 Calculs terminés : 56 enregistrements d'arrivées.
+[2025-10-30 13:06:36] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 500, 'cancelled': 2, 'delayed': 224}
+[2025-10-30 13:07:47] [INFO] MetricsAirports: 🛬 Calculs terminés : 56 enregistrements d'arrivées.
+[2025-10-30 13:08:27] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 2, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 13:09:17] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 2 compagnies.
+[2025-10-30 13:09:42] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 237, 2: 263, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 13:10:25] [INFO] MetricsRoutes: ✈️ 166 routes calculées dans ce batch.
+[2025-10-30 14:13:41] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:13:41] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:13:41] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:13:41] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:13:49] [ERROR] DaskClusterManager: ❌ Erreur de création du cluster Dask : Nanny failed to start.
+[2025-10-30 14:13:49] [ERROR] ConsumerDask: ❌ Échec du lancement du cluster Dask.
+[2025-10-30 14:13:49] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:14:08] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:14:08] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:14:08] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:14:08] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:14:17] [ERROR] DaskClusterManager: ❌ Erreur de création du cluster Dask : Nanny failed to start.
+[2025-10-30 14:14:17] [ERROR] ConsumerDask: ❌ Échec du lancement du cluster Dask.
+[2025-10-30 14:14:17] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:14:40] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:14:40] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:14:40] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:14:40] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:14:47] [ERROR] DaskClusterManager: ❌ Erreur de création du cluster Dask : Nanny failed to start.
+[2025-10-30 14:14:47] [ERROR] ConsumerDask: ❌ Échec du lancement du cluster Dask.
+[2025-10-30 14:14:47] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:19:02] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:19:02] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:19:02] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:19:02] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:19:08] [ERROR] DaskClusterManager: ❌ Erreur de création du cluster Dask : Nanny failed to start.
+[2025-10-30 14:19:08] [ERROR] ConsumerDask: ❌ Échec du lancement du cluster Dask.
+[2025-10-30 14:19:08] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:42:56] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:42:56] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:42:56] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:42:56] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:45:37] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 14:47:22] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:47:22] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:47:22] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:47:22] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:47:28] [ERROR] DaskClusterManager: ❌ Erreur de création du cluster Dask : Nanny failed to start.
+[2025-10-30 14:47:28] [ERROR] ConsumerDask: ❌ Échec du lancement du cluster Dask.
+[2025-10-30 14:47:28] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:52:39] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:52:39] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:52:39] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:52:39] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:52:45] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:49629' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 14:52:45] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 14:55:44] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:55:44] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:55:44] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:55:44] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:55:51] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:49716' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 14:55:51] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 14:55:51] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-30 14:56:11] [INFO] ConsumerDask: 📦 Batch de 41 messages prêt pour traitement Dask.
+[2025-10-30 14:56:11] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 14:56:13] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 41, 'cancelled': 2, 'delayed': 20}
+[2025-10-30 14:56:13] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:56:14] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 2, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 14:56:14] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:56:15] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 0, 3: 41, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 14:56:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:56:15] [INFO] MetricsRoutes: ✈️ 7 routes calculées dans ce batch.
+[2025-10-30 14:56:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:56:16] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 14:56:16] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:56:16] [INFO] MetricsAirports: 🛬 Calculs terminés : 7 enregistrements d'arrivées.
+[2025-10-30 14:56:16] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:56:16] [ERROR] ConsumerDask: ❌ Erreur inattendue dans la boucle principale : 'MongoDBClient' object has no attribute 'store_all_metrics'
+[2025-10-30 14:56:16] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:56:16] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-30 14:56:16] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-30 14:56:16] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-30 14:58:10] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 14:58:10] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 14:58:10] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 14:58:10] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 14:58:17] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:49803' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 14:58:17] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 14:58:17] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-30 14:58:38] [INFO] ConsumerDask: 📦 Batch de 30 messages prêt pour traitement Dask.
+[2025-10-30 14:58:38] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 14:58:39] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 30, 'cancelled': 0, 'delayed': 17}
+[2025-10-30 14:58:39] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:58:39] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 14:58:39] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:58:40] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 30, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 14:58:40] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:58:40] [INFO] MetricsRoutes: ✈️ 6 routes calculées dans ce batch.
+[2025-10-30 14:58:40] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:58:41] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 14:58:41] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:58:41] [INFO] MetricsAirports: 🛬 Calculs terminés : 6 enregistrements d'arrivées.
+[2025-10-30 14:58:41] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 14:58:41] [ERROR] ConsumerDask: ❌ Erreur inattendue dans la boucle principale : 'MongoDBClient' object has no attribute 'store_all_metrics'
+[2025-10-30 14:58:41] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 14:58:41] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-30 14:58:41] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-30 14:58:41] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-30 15:14:16] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 15:14:16] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 15:14:16] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 15:14:16] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 15:14:23] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:50091' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 15:14:23] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 15:14:23] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-30 15:14:44] [INFO] ConsumerDask: 📦 Batch de 41 messages prêt pour traitement Dask.
+[2025-10-30 15:14:44] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:14:44] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 41, 'cancelled': 0, 'delayed': 22}
+[2025-10-30 15:14:44] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:14:44] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:14:44] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:14:45] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 41, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:14:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:14:46] [INFO] MetricsRoutes: ✈️ 7 routes calculées dans ce batch.
+[2025-10-30 15:14:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:14:46] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:14:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:14:46] [INFO] MetricsAirports: 🛬 Calculs terminés : 7 enregistrements d'arrivées.
+[2025-10-30 15:14:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:14:46] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:14:46] [ERROR] ConsumerDask: ❌ Erreur inattendue dans la boucle principale : Database objects do not implement truth value testing or bool(). Please compare with None instead: database is not None
+[2025-10-30 15:14:46] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 15:14:46] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-30 15:14:46] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-30 15:14:46] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-30 15:20:16] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 15:20:16] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 15:20:16] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 15:20:16] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 15:20:23] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:50519' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 15:20:23] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 15:20:23] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-30 15:20:43] [INFO] ConsumerDask: 📦 Batch de 41 messages prêt pour traitement Dask.
+[2025-10-30 15:20:43] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:20:44] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 41, 'cancelled': 0, 'delayed': 23}
+[2025-10-30 15:20:44] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:20:44] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:20:44] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:20:45] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 41, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:20:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:20:45] [INFO] MetricsRoutes: ✈️ 11 routes calculées dans ce batch.
+[2025-10-30 15:20:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:20:46] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:20:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:20:46] [INFO] MetricsAirports: 🛬 Calculs terminés : 11 enregistrements d'arrivées.
+[2025-10-30 15:20:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:20:46] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:20:46] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:20:46] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:20:46] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:20:46] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:20:46] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:20:46] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:20:46] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:21:06] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 15:21:06] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:21:07] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 1, 'delayed': 25}
+[2025-10-30 15:21:07] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:07] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 15:21:07] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:07] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:21:07] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:08] [INFO] MetricsRoutes: ✈️ 9 routes calculées dans ce batch.
+[2025-10-30 15:21:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:08] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:21:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:08] [INFO] MetricsAirports: 🛬 Calculs terminés : 9 enregistrements d'arrivées.
+[2025-10-30 15:21:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:08] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:21:08] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:21:08] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:21:08] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:21:08] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:21:08] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:21:08] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:21:08] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:21:29] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 15:21:29] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:21:29] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 0, 'delayed': 21}
+[2025-10-30 15:21:29] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:30] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:21:30] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:30] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 45, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:21:30] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:30] [INFO] MetricsRoutes: ✈️ 12 routes calculées dans ce batch.
+[2025-10-30 15:21:30] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:31] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:21:31] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:31] [INFO] MetricsAirports: 🛬 Calculs terminés : 11 enregistrements d'arrivées.
+[2025-10-30 15:21:31] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:31] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:21:31] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:21:31] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:21:31] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:21:31] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:21:31] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:21:31] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:21:31] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:21:51] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 15:21:51] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:21:52] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 0, 'delayed': 15}
+[2025-10-30 15:21:52] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:52] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:21:52] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:53] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 45, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:21:53] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:53] [INFO] MetricsRoutes: ✈️ 12 routes calculées dans ce batch.
+[2025-10-30 15:21:53] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:53] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:21:53] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:54] [INFO] MetricsAirports: 🛬 Calculs terminés : 8 enregistrements d'arrivées.
+[2025-10-30 15:21:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:21:54] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:21:54] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:21:54] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:21:54] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:21:54] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:21:54] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:21:54] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:21:54] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:22:14] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 15:22:14] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:22:14] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 0, 'delayed': 20}
+[2025-10-30 15:22:14] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:15] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:22:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:15] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 45, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:22:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:15] [INFO] MetricsRoutes: ✈️ 11 routes calculées dans ce batch.
+[2025-10-30 15:22:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:16] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:22:16] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:17] [INFO] MetricsAirports: 🛬 Calculs terminés : 9 enregistrements d'arrivées.
+[2025-10-30 15:22:17] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:17] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:22:17] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:22:17] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:22:17] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:22:17] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:22:17] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:22:17] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:22:17] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:22:37] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 15:22:37] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:22:38] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 26}
+[2025-10-30 15:22:38] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:38] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:22:38] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:38] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:22:38] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:38] [INFO] MetricsRoutes: ✈️ 15 routes calculées dans ce batch.
+[2025-10-30 15:22:38] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:39] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:22:39] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:39] [INFO] MetricsAirports: 🛬 Calculs terminés : 14 enregistrements d'arrivées.
+[2025-10-30 15:22:39] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:22:39] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:22:39] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:22:39] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:22:39] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:22:39] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:22:39] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:22:39] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:22:39] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:22:59] [INFO] ConsumerDask: 📦 Batch de 44 messages prêt pour traitement Dask.
+[2025-10-30 15:22:59] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:23:00] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 44, 'cancelled': 1, 'delayed': 22}
+[2025-10-30 15:23:00] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:00] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 15:23:00] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:01] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 44, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:23:01] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:01] [INFO] MetricsRoutes: ✈️ 5 routes calculées dans ce batch.
+[2025-10-30 15:23:01] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:02] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:23:02] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:02] [INFO] MetricsAirports: 🛬 Calculs terminés : 5 enregistrements d'arrivées.
+[2025-10-30 15:23:02] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:02] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:23:02] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:23:02] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:23:02] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:23:02] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:23:02] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:23:02] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:23:02] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:23:04] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:23:04] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:23:04] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:23:04] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:23:04] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:23:04] [INFO] ConsumerDask: ⏳ Traitement final du batch restant (9 messages)...
+[2025-10-30 15:23:05] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 9, 'cancelled': 0, 'delayed': 5}
+[2025-10-30 15:23:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:05] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:23:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:05] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 9, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:23:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:06] [INFO] MetricsRoutes: ✈️ 2 routes calculées dans ce batch.
+[2025-10-30 15:23:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:06] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:23:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:06] [INFO] MetricsAirports: 🛬 Calculs terminés : 2 enregistrements d'arrivées.
+[2025-10-30 15:23:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:23:06] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:23:06] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:23:06] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:23:06] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:23:06] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:23:06] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:23:06] [INFO] ConsumerDask: ✅ Sauvegarde finale MongoDB réussie avant arrêt.
+[2025-10-30 15:23:06] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 15:23:06] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-30 15:23:06] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-30 15:23:06] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-30 15:25:45] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 15:25:45] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 15:25:45] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 15:25:45] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 15:25:52] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:50656' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 15:25:52] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 15:25:52] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-30 15:26:12] [INFO] ConsumerDask: 📦 Batch de 29 messages prêt pour traitement Dask.
+[2025-10-30 15:26:12] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:26:13] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 29, 'cancelled': 0, 'delayed': 16}
+[2025-10-30 15:26:13] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:13] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 15:26:13] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:14] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 29, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:26:14] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:14] [INFO] MetricsRoutes: ✈️ 5 routes calculées dans ce batch.
+[2025-10-30 15:26:14] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:15] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:26:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:15] [INFO] MetricsAirports: 🛬 Calculs terminés : 5 enregistrements d'arrivées.
+[2025-10-30 15:26:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:15] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:26:15] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:26:15] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:26:15] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:26:15] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:26:15] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:26:15] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:26:15] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:26:35] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 15:26:35] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 15:26:36] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 1, 'delayed': 22}
+[2025-10-30 15:26:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:37] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 15:26:37] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:37] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 46, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 15:26:37] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:37] [INFO] MetricsRoutes: ✈️ 10 routes calculées dans ce batch.
+[2025-10-30 15:26:37] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:37] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:26:37] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:26:38] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:26:38] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:26:38] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 15:26:38] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 15:26:38] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:38] [INFO] MetricsAirports: 🛬 Calculs terminés : 10 enregistrements d'arrivées.
+[2025-10-30 15:26:38] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 15:26:38] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 15:26:38] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 15:26:38] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 15:26:38] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 15:26:38] [ERROR] MongoDBClient: ❌ Erreur update routes : 'Origin'
+[2025-10-30 15:26:38] [ERROR] MongoDBClient: ❌ Erreur update carriers : 'list' object has no attribute 'items'
+[2025-10-30 15:26:38] [ERROR] MongoDBClient: ❌ Erreur update airports_monthly : 'Year'
+[2025-10-30 15:26:38] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 15:26:38] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 15:26:38] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-30 15:26:38] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-30 15:26:38] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-30 16:31:27] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-30 16:31:27] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-30 16:31:27] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-30 16:31:27] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-30 16:31:33] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:59035' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-30 16:31:33] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-30 16:31:33] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-30 16:31:54] [INFO] ConsumerDask: 📦 Batch de 21 messages prêt pour traitement Dask.
+[2025-10-30 16:31:54] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:31:55] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 21, 'cancelled': 0, 'delayed': 12}
+[2025-10-30 16:31:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:31:55] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:31:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:31:57] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 21, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:31:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:31:57] [INFO] MetricsRoutes: ✈️ 4 routes calculées dans ce batch.
+[2025-10-30 16:31:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:31:57] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:31:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:31:58] [INFO] MetricsAirports: 🛬 Calculs terminés : 4 enregistrements d'arrivées.
+[2025-10-30 16:31:58] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:31:58] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:31:58] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:31:58] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:31:58] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:31:58] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:31:58] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:31:58] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:31:58] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:32:18] [INFO] ConsumerDask: 📦 Batch de 48 messages prêt pour traitement Dask.
+[2025-10-30 16:32:18] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:32:19] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 48, 'cancelled': 1, 'delayed': 24}
+[2025-10-30 16:32:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:19] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 16:32:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:20] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 48, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:32:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:20] [INFO] MetricsRoutes: ✈️ 9 routes calculées dans ce batch.
+[2025-10-30 16:32:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:20] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:32:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:21] [INFO] MetricsAirports: 🛬 Calculs terminés : 9 enregistrements d'arrivées.
+[2025-10-30 16:32:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:21] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:32:21] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:32:21] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:32:21] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:32:21] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:32:21] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:32:21] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:32:21] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:32:41] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:32:41] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:32:42] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 15}
+[2025-10-30 16:32:42] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:42] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:32:42] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:42] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 46, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:32:42] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:43] [INFO] MetricsRoutes: ✈️ 16 routes calculées dans ce batch.
+[2025-10-30 16:32:43] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:43] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:32:43] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:43] [INFO] MetricsAirports: 🛬 Calculs terminés : 16 enregistrements d'arrivées.
+[2025-10-30 16:32:43] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:32:43] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:32:43] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:32:43] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:32:43] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:32:43] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:32:43] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:32:43] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:32:43] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:33:04] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 16:33:04] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:33:04] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 0, 'delayed': 22}
+[2025-10-30 16:33:04] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:05] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:33:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:05] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 45, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:33:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:05] [INFO] MetricsRoutes: ✈️ 18 routes calculées dans ce batch.
+[2025-10-30 16:33:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:06] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:33:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:06] [INFO] MetricsAirports: 🛬 Calculs terminés : 18 enregistrements d'arrivées.
+[2025-10-30 16:33:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:06] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:33:06] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:33:06] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:33:06] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:33:06] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:33:06] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:33:06] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:33:06] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:33:26] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 16:33:26] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:33:27] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 0, 'delayed': 13}
+[2025-10-30 16:33:27] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:27] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:33:27] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:27] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 45, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:33:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:28] [INFO] MetricsRoutes: ✈️ 21 routes calculées dans ce batch.
+[2025-10-30 16:33:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:28] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:33:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:28] [INFO] MetricsAirports: 🛬 Calculs terminés : 21 enregistrements d'arrivées.
+[2025-10-30 16:33:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:28] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:33:28] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:33:28] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:33:28] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:33:29] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:33:29] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:33:29] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:33:29] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:33:49] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 16:33:49] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:33:49] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 0, 'delayed': 20}
+[2025-10-30 16:33:49] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:50] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:33:50] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:50] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 32, 2: 13, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:33:50] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:50] [INFO] MetricsRoutes: ✈️ 15 routes calculées dans ce batch.
+[2025-10-30 16:33:50] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:50] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:33:50] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:51] [INFO] MetricsAirports: 🛬 Calculs terminés : 13 enregistrements d'arrivées.
+[2025-10-30 16:33:51] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:33:51] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:33:51] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:33:51] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:33:51] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:33:51] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:33:51] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:33:51] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:33:51] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:34:11] [INFO] ConsumerDask: 📦 Batch de 44 messages prêt pour traitement Dask.
+[2025-10-30 16:34:11] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:34:11] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 44, 'cancelled': 0, 'delayed': 27}
+[2025-10-30 16:34:11] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:12] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:34:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:12] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 44, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:34:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:12] [INFO] MetricsRoutes: ✈️ 17 routes calculées dans ce batch.
+[2025-10-30 16:34:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:13] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:34:13] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:13] [INFO] MetricsAirports: 🛬 Calculs terminés : 17 enregistrements d'arrivées.
+[2025-10-30 16:34:13] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:13] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:34:13] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:34:13] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:34:13] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:34:13] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:34:13] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:34:13] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:34:13] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:34:33] [INFO] ConsumerDask: 📦 Batch de 45 messages prêt pour traitement Dask.
+[2025-10-30 16:34:33] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:34:34] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 45, 'cancelled': 1, 'delayed': 18}
+[2025-10-30 16:34:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:35] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 16:34:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:35] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 45, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:34:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:35] [INFO] MetricsRoutes: ✈️ 13 routes calculées dans ce batch.
+[2025-10-30 16:34:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:36] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:34:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:36] [INFO] MetricsAirports: 🛬 Calculs terminés : 10 enregistrements d'arrivées.
+[2025-10-30 16:34:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:36] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:34:36] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:34:36] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:34:36] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:34:36] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:34:36] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:34:36] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:34:36] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:34:57] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:34:57] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:34:57] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 15}
+[2025-10-30 16:34:58] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:59] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:34:59] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:59] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:34:59] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:34:59] [INFO] MetricsRoutes: ✈️ 17 routes calculées dans ce batch.
+[2025-10-30 16:34:59] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:00] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:35:00] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:00] [INFO] MetricsAirports: 🛬 Calculs terminés : 14 enregistrements d'arrivées.
+[2025-10-30 16:35:00] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:00] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:35:00] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:35:00] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:35:00] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:35:00] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:35:00] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:35:00] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:35:00] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:35:20] [INFO] ConsumerDask: 📦 Batch de 47 messages prêt pour traitement Dask.
+[2025-10-30 16:35:20] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:35:21] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 47, 'cancelled': 0, 'delayed': 25}
+[2025-10-30 16:35:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:22] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:35:22] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:22] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 47, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:35:22] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:22] [INFO] MetricsRoutes: ✈️ 21 routes calculées dans ce batch.
+[2025-10-30 16:35:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:23] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:35:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:24] [INFO] MetricsAirports: 🛬 Calculs terminés : 19 enregistrements d'arrivées.
+[2025-10-30 16:35:24] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:24] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:35:24] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:35:24] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:35:24] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:35:24] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:35:24] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:35:24] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:35:24] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:35:44] [INFO] ConsumerDask: 📦 Batch de 47 messages prêt pour traitement Dask.
+[2025-10-30 16:35:44] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:35:45] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 47, 'cancelled': 0, 'delayed': 20}
+[2025-10-30 16:35:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:45] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:35:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:45] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 47, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:35:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:46] [INFO] MetricsRoutes: ✈️ 15 routes calculées dans ce batch.
+[2025-10-30 16:35:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:46] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:35:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:47] [INFO] MetricsAirports: 🛬 Calculs terminés : 15 enregistrements d'arrivées.
+[2025-10-30 16:35:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:35:47] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:35:47] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:35:47] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:35:47] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:35:47] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:35:47] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:35:47] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:35:47] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:36:07] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:36:07] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:36:08] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 22}
+[2025-10-30 16:36:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:08] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:36:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:09] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:36:09] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:09] [INFO] MetricsRoutes: ✈️ 17 routes calculées dans ce batch.
+[2025-10-30 16:36:09] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:10] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:36:10] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:10] [INFO] MetricsAirports: 🛬 Calculs terminés : 15 enregistrements d'arrivées.
+[2025-10-30 16:36:10] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:10] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:36:10] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:36:10] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:36:10] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:36:10] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:36:10] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:36:10] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:36:10] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:36:30] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:36:30] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:36:31] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 22}
+[2025-10-30 16:36:31] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:31] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:36:31] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:32] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:36:32] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:32] [INFO] MetricsRoutes: ✈️ 7 routes calculées dans ce batch.
+[2025-10-30 16:36:32] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:33] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:36:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:33] [INFO] MetricsAirports: 🛬 Calculs terminés : 6 enregistrements d'arrivées.
+[2025-10-30 16:36:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:33] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:36:33] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:36:33] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:36:33] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:36:33] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:36:33] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:36:33] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:36:33] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:36:54] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:36:54] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:36:54] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 26}
+[2025-10-30 16:36:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:55] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:36:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:55] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:36:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:55] [INFO] MetricsRoutes: ✈️ 8 routes calculées dans ce batch.
+[2025-10-30 16:36:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:56] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:36:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:57] [INFO] MetricsAirports: 🛬 Calculs terminés : 8 enregistrements d'arrivées.
+[2025-10-30 16:36:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:36:57] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:36:57] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:36:57] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:36:57] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:36:57] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:36:57] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:36:57] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:36:57] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:37:18] [INFO] ConsumerDask: 📦 Batch de 47 messages prêt pour traitement Dask.
+[2025-10-30 16:37:18] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:37:19] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 47, 'cancelled': 0, 'delayed': 17}
+[2025-10-30 16:37:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:19] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:37:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:20] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 47, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:37:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:20] [INFO] MetricsRoutes: ✈️ 11 routes calculées dans ce batch.
+[2025-10-30 16:37:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:21] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:37:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:21] [INFO] MetricsAirports: 🛬 Calculs terminés : 11 enregistrements d'arrivées.
+[2025-10-30 16:37:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:21] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:37:21] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:37:21] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:37:21] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:37:21] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:37:21] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:37:21] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:37:21] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:37:42] [INFO] ConsumerDask: 📦 Batch de 47 messages prêt pour traitement Dask.
+[2025-10-30 16:37:42] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:37:42] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 47, 'cancelled': 0, 'delayed': 15}
+[2025-10-30 16:37:42] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:43] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:37:43] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:43] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 47, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:37:43] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:43] [INFO] MetricsRoutes: ✈️ 12 routes calculées dans ce batch.
+[2025-10-30 16:37:43] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:44] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:37:44] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:44] [INFO] MetricsAirports: 🛬 Calculs terminés : 12 enregistrements d'arrivées.
+[2025-10-30 16:37:44] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:37:44] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:37:44] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:37:44] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:37:44] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:37:45] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:37:45] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:37:45] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:37:45] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:38:05] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:38:05] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:38:06] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 0, 'delayed': 17}
+[2025-10-30 16:38:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:06] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:38:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:06] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:38:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:07] [INFO] MetricsRoutes: ✈️ 11 routes calculées dans ce batch.
+[2025-10-30 16:38:07] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:08] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:38:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:08] [INFO] MetricsAirports: 🛬 Calculs terminés : 11 enregistrements d'arrivées.
+[2025-10-30 16:38:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:08] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:38:08] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:38:08] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:38:09] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:38:09] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:38:09] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:38:09] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:38:09] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:38:29] [INFO] ConsumerDask: 📦 Batch de 47 messages prêt pour traitement Dask.
+[2025-10-30 16:38:29] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:38:30] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 47, 'cancelled': 0, 'delayed': 23}
+[2025-10-30 16:38:30] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:30] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:38:30] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:31] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 47, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:38:31] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:31] [INFO] MetricsRoutes: ✈️ 15 routes calculées dans ce batch.
+[2025-10-30 16:38:31] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:32] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:38:32] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:32] [INFO] MetricsAirports: 🛬 Calculs terminés : 9 enregistrements d'arrivées.
+[2025-10-30 16:38:32] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:32] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:38:32] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:38:32] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:38:32] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:38:32] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:38:32] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:38:32] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:38:32] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:38:52] [INFO] ConsumerDask: 📦 Batch de 46 messages prêt pour traitement Dask.
+[2025-10-30 16:38:52] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:38:54] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 46, 'cancelled': 2, 'delayed': 18}
+[2025-10-30 16:38:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:56] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 2, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 16:38:56] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:56] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 46, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:38:56] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:57] [INFO] MetricsRoutes: ✈️ 7 routes calculées dans ce batch.
+[2025-10-30 16:38:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:58] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:38:58] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:58] [INFO] MetricsAirports: 🛬 Calculs terminés : 6 enregistrements d'arrivées.
+[2025-10-30 16:38:58] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:38:58] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:38:58] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:38:58] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:38:58] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:38:58] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:38:58] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:38:58] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:38:58] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:39:19] [INFO] ConsumerDask: 📦 Batch de 51 messages prêt pour traitement Dask.
+[2025-10-30 16:39:19] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:39:19] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 51, 'cancelled': 2, 'delayed': 20}
+[2025-10-30 16:39:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:20] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 2, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-30 16:39:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:21] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 51, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:39:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:21] [INFO] MetricsRoutes: ✈️ 5 routes calculées dans ce batch.
+[2025-10-30 16:39:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:22] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:39:22] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:23] [INFO] MetricsAirports: 🛬 Calculs terminés : 5 enregistrements d'arrivées.
+[2025-10-30 16:39:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:23] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:39:23] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:39:23] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:39:23] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:39:23] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:39:23] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:39:23] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:39:23] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:39:44] [INFO] ConsumerDask: 📦 Batch de 49 messages prêt pour traitement Dask.
+[2025-10-30 16:39:44] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:39:45] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 49, 'cancelled': 0, 'delayed': 21}
+[2025-10-30 16:39:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:46] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:39:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:47] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 49, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:39:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:47] [INFO] MetricsRoutes: ✈️ 10 routes calculées dans ce batch.
+[2025-10-30 16:39:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:48] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:39:48] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:48] [INFO] MetricsAirports: 🛬 Calculs terminés : 10 enregistrements d'arrivées.
+[2025-10-30 16:39:48] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:39:48] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:39:48] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:39:48] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:39:48] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:39:48] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:39:48] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:39:48] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:39:48] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:40:09] [INFO] ConsumerDask: 📦 Batch de 49 messages prêt pour traitement Dask.
+[2025-10-30 16:40:09] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:40:09] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 49, 'cancelled': 0, 'delayed': 28}
+[2025-10-30 16:40:09] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:11] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:40:11] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:11] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 49, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:40:11] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:12] [INFO] MetricsRoutes: ✈️ 14 routes calculées dans ce batch.
+[2025-10-30 16:40:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:12] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:40:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:13] [INFO] MetricsAirports: 🛬 Calculs terminés : 11 enregistrements d'arrivées.
+[2025-10-30 16:40:13] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:13] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:40:13] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:40:13] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:40:13] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:40:13] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:40:13] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:40:13] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:40:13] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:40:33] [INFO] ConsumerDask: 📦 Batch de 48 messages prêt pour traitement Dask.
+[2025-10-30 16:40:33] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-30 16:40:34] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 48, 'cancelled': 0, 'delayed': 27}
+[2025-10-30 16:40:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:34] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-30 16:40:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:35] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 48, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-30 16:40:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:35] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 16:40:35] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 16:40:35] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 16:40:35] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 16:40:35] [INFO] MetricsRoutes: ✈️ 16 routes calculées dans ce batch.
+[2025-10-30 16:40:35] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-30 16:40:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:36] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-30 16:40:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:36] [INFO] MetricsAirports: 🛬 Calculs terminés : 15 enregistrements d'arrivées.
+[2025-10-30 16:40:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-30 16:40:36] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-30 16:40:36] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-30 16:40:36] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-30 16:40:36] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-30 16:40:36] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-30 16:40:36] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-30 16:40:36] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-30 16:40:36] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-30 16:40:36] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-30 16:40:36] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-30 16:40:36] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-30 16:40:36] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-31 12:40:03] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-31 12:40:03] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-31 12:40:03] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-31 12:40:03] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-31 12:40:12] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:56668' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-31 12:40:12] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-31 12:40:12] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-31 12:40:43] [INFO] ConsumerDask: 📦 Batch de 27 messages prêt pour traitement Dask.
+[2025-10-31 12:40:43] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-31 12:40:45] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 27, 'cancelled': 0, 'delayed': 4}
+[2025-10-31 12:40:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:40:45] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-31 12:40:45] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:40:47] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 27, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 12:40:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:40:48] [INFO] MetricsRoutes: ✈️ 6 routes calculées dans ce batch.
+[2025-10-31 12:40:48] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:40:49] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 12:40:49] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:40:49] [INFO] MetricsAirports: 🛬 Calculs terminés : 6 enregistrements d'arrivées.
+[2025-10-31 12:40:49] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:40:49] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-31 12:40:49] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 12:40:49] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 12:40:49] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 12:40:50] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 12:40:50] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 12:40:50] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 12:40:50] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-31 12:41:20] [INFO] ConsumerDask: 📦 Batch de 74 messages prêt pour traitement Dask.
+[2025-10-31 12:41:20] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-31 12:41:21] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 74, 'cancelled': 3, 'delayed': 25}
+[2025-10-31 12:41:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:23] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 3, 'B': 0, 'C': 0, 'D': 0}
+[2025-10-31 12:41:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:23] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 74, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 12:41:24] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:24] [INFO] MetricsRoutes: ✈️ 14 routes calculées dans ce batch.
+[2025-10-31 12:41:24] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:25] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 12:41:25] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:25] [INFO] MetricsAirports: 🛬 Calculs terminés : 14 enregistrements d'arrivées.
+[2025-10-31 12:41:25] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:25] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-31 12:41:25] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 12:41:25] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 12:41:25] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 12:41:25] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 12:41:25] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 12:41:25] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 12:41:25] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-31 12:41:56] [INFO] ConsumerDask: 📦 Batch de 70 messages prêt pour traitement Dask.
+[2025-10-31 12:41:56] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-31 12:41:57] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 70, 'cancelled': 0, 'delayed': 23}
+[2025-10-31 12:41:57] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:41:58] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-31 12:41:58] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:00] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 70, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 12:42:00] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:00] [INFO] MetricsRoutes: ✈️ 22 routes calculées dans ce batch.
+[2025-10-31 12:42:01] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:02] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 12:42:02] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:02] [INFO] MetricsAirports: 🛬 Calculs terminés : 17 enregistrements d'arrivées.
+[2025-10-31 12:42:02] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:03] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-31 12:42:03] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 12:42:03] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 12:42:03] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 12:42:03] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 12:42:03] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 12:42:03] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 12:42:03] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-31 12:42:32] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 12:42:32] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 12:42:32] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 12:42:32] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 12:42:32] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 12:42:32] [INFO] ConsumerDask: ⏳ Traitement final du batch restant (72 messages)...
+[2025-10-31 12:42:33] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 72, 'cancelled': 0, 'delayed': 28}
+[2025-10-31 12:42:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:34] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-31 12:42:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:34] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 72, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 12:42:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:35] [INFO] MetricsRoutes: ✈️ 25 routes calculées dans ce batch.
+[2025-10-31 12:42:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:35] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 12:42:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:36] [INFO] MetricsAirports: 🛬 Calculs terminés : 16 enregistrements d'arrivées.
+[2025-10-31 12:42:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 12:42:36] [INFO] ConsumerDask: ✅ Sauvegarde finale MongoDB réussie avant arrêt.
+[2025-10-31 12:42:36] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-31 12:42:36] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-31 12:42:36] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-31 12:42:36] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-10-31 12:50:23] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 500, 'cancelled': 2, 'delayed': 224}
+[2025-10-31 13:59:43] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-10-31 13:59:43] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-10-31 13:59:43] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-10-31 13:59:43] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-10-31 13:59:52] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:58244' processes=4 threads=4, memory=15.88 GiB>
+[2025-10-31 13:59:52] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-10-31 13:59:52] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-10-31 14:00:32] [INFO] ConsumerDask: 📦 Batch de 1 messages prêt pour traitement Dask.
+[2025-10-31 14:00:32] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-31 14:00:33] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 1, 'cancelled': 0, 'delayed': 1}
+[2025-10-31 14:00:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:00:33] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-31 14:00:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:00:35] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 1, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 14:00:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:00:35] [INFO] MetricsRoutes: ✈️ 1 routes calculées dans ce batch.
+[2025-10-31 14:00:35] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:00:36] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 14:00:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:00:36] [INFO] MetricsAirports: 🛬 Calculs terminés : 1 enregistrements d'arrivées.
+[2025-10-31 14:00:36] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:00:36] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-31 14:00:36] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 14:00:36] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 14:00:36] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 14:00:36] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 14:00:36] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 14:00:36] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 14:00:36] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-31 14:01:07] [INFO] ConsumerDask: 📦 Batch de 70 messages prêt pour traitement Dask.
+[2025-10-31 14:01:07] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-10-31 14:01:08] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 70, 'cancelled': 0, 'delayed': 45}
+[2025-10-31 14:01:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:08] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-31 14:01:08] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:10] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 70, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 14:01:10] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:10] [INFO] MetricsRoutes: ✈️ 16 routes calculées dans ce batch.
+[2025-10-31 14:01:10] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:11] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 14:01:11] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:12] [INFO] MetricsAirports: 🛬 Calculs terminés : 16 enregistrements d'arrivées.
+[2025-10-31 14:01:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:12] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-10-31 14:01:12] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 14:01:12] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 14:01:12] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 14:01:12] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 14:01:12] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 14:01:12] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 14:01:12] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-10-31 14:01:22] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 14:01:22] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 14:01:22] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 14:01:22] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 14:01:22] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-10-31 14:01:22] [INFO] ConsumerDask: ⏳ Traitement final du batch restant (29 messages)...
+[2025-10-31 14:01:23] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 29, 'cancelled': 0, 'delayed': 27}
+[2025-10-31 14:01:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:23] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-10-31 14:01:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:24] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 29, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-10-31 14:01:24] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:24] [INFO] MetricsRoutes: ✈️ 7 routes calculées dans ce batch.
+[2025-10-31 14:01:24] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:25] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-10-31 14:01:25] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:25] [INFO] MetricsAirports: 🛬 Calculs terminés : 7 enregistrements d'arrivées.
+[2025-10-31 14:01:25] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-10-31 14:01:25] [INFO] ConsumerDask: ✅ Sauvegarde finale MongoDB réussie avant arrêt.
+[2025-10-31 14:01:25] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-10-31 14:01:25] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-10-31 14:01:25] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-10-31 14:01:25] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-11-10 09:57:33] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-11-10 09:57:33] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-11-10 09:57:33] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-11-10 09:57:33] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-11-10 09:57:40] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:61996' processes=4 threads=4, memory=15.88 GiB>
+[2025-11-10 09:57:40] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-11-10 09:57:40] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-11-10 09:58:10] [INFO] ConsumerDask: 📦 Batch de 60 messages prêt pour traitement Dask.
+[2025-11-10 09:58:10] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 09:58:11] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 60, 'cancelled': 0, 'delayed': 22}
+[2025-11-10 09:58:11] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:12] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 09:58:12] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:14] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 60, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 09:58:14] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:14] [INFO] MetricsRoutes: ✈️ 16 routes calculées dans ce batch.
+[2025-11-10 09:58:14] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:15] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 09:58:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:15] [INFO] MetricsAirports: 🛬 Calculs terminés : 14 enregistrements d'arrivées.
+[2025-11-10 09:58:15] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:15] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 09:58:15] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 09:58:15] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 09:58:15] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 09:58:16] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 09:58:16] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 09:58:16] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 09:58:16] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 09:58:46] [INFO] ConsumerDask: 📦 Batch de 71 messages prêt pour traitement Dask.
+[2025-11-10 09:58:46] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 09:58:46] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 71, 'cancelled': 0, 'delayed': 32}
+[2025-11-10 09:58:46] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:47] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 09:58:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:47] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 71, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 09:58:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:47] [INFO] MetricsRoutes: ✈️ 26 routes calculées dans ce batch.
+[2025-11-10 09:58:47] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:48] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 09:58:48] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:48] [INFO] MetricsAirports: 🛬 Calculs terminés : 26 enregistrements d'arrivées.
+[2025-11-10 09:58:48] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:58:48] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 09:58:48] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 09:58:48] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 09:58:48] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 09:58:48] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 09:58:48] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 09:58:48] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 09:58:48] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 09:59:19] [INFO] ConsumerDask: 📦 Batch de 65 messages prêt pour traitement Dask.
+[2025-11-10 09:59:19] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 09:59:19] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 65, 'cancelled': 0, 'delayed': 28}
+[2025-11-10 09:59:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:19] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 09:59:19] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:20] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 65, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 09:59:20] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:21] [INFO] MetricsRoutes: ✈️ 20 routes calculées dans ce batch.
+[2025-11-10 09:59:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:21] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 09:59:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:21] [INFO] MetricsAirports: 🛬 Calculs terminés : 20 enregistrements d'arrivées.
+[2025-11-10 09:59:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:21] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 09:59:21] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 09:59:22] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 09:59:22] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 09:59:22] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 09:59:22] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 09:59:22] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 09:59:22] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 09:59:52] [INFO] ConsumerDask: 📦 Batch de 66 messages prêt pour traitement Dask.
+[2025-11-10 09:59:52] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 09:59:53] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 66, 'cancelled': 0, 'delayed': 39}
+[2025-11-10 09:59:53] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:53] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 09:59:53] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:53] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 66, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 09:59:53] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:54] [INFO] MetricsRoutes: ✈️ 12 routes calculées dans ce batch.
+[2025-11-10 09:59:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:54] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 09:59:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:54] [INFO] MetricsAirports: 🛬 Calculs terminés : 12 enregistrements d'arrivées.
+[2025-11-10 09:59:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 09:59:54] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 09:59:54] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 09:59:54] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 09:59:54] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 09:59:54] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 09:59:54] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 09:59:54] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 09:59:54] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 10:00:05] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:00:05] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:00:05] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:00:05] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:00:05] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:00:05] [INFO] ConsumerDask: ⏳ Traitement final du batch restant (25 messages)...
+[2025-11-10 10:00:05] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 25, 'cancelled': 0, 'delayed': 6}
+[2025-11-10 10:00:05] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:00:06] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 10:00:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:00:06] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 25, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 10:00:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:00:06] [INFO] MetricsRoutes: ✈️ 5 routes calculées dans ce batch.
+[2025-11-10 10:00:06] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:00:07] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 10:00:07] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:00:07] [INFO] MetricsAirports: 🛬 Calculs terminés : 5 enregistrements d'arrivées.
+[2025-11-10 10:00:07] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 10:00:07] [INFO] ConsumerDask: ✅ Sauvegarde finale MongoDB réussie avant arrêt.
+[2025-11-10 10:00:07] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-11-10 10:00:07] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-11-10 10:00:07] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-11-10 10:00:07] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-11-10 10:04:45] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-11-10 10:04:45] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-11-10 10:04:45] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-11-10 10:04:45] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-11-10 10:04:50] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:62222' processes=4 threads=4, memory=15.88 GiB>
+[2025-11-10 10:04:50] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-11-10 10:04:50] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-11-10 10:05:20] [INFO] ConsumerDask: 📦 Batch de 60 messages prêt pour traitement Dask.
+[2025-11-10 10:05:20] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 10:05:21] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 60, 'cancelled': 0, 'delayed': 20}
+[2025-11-10 10:05:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:21] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 10:05:21] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:22] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 60, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 10:05:22] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:22] [INFO] MetricsRoutes: ✈️ 18 routes calculées dans ce batch.
+[2025-11-10 10:05:22] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:22] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 10:05:22] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:23] [INFO] MetricsAirports: 🛬 Calculs terminés : 14 enregistrements d'arrivées.
+[2025-11-10 10:05:23] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:23] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 10:05:23] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 10:05:23] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 10:05:23] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 10:05:23] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 10:05:23] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 10:05:23] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 10:05:23] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 10:05:53] [INFO] ConsumerDask: 📦 Batch de 65 messages prêt pour traitement Dask.
+[2025-11-10 10:05:53] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 10:05:54] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 65, 'cancelled': 1, 'delayed': 32}
+[2025-11-10 10:05:54] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:55] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-11-10 10:05:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:55] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 65, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 10:05:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:55] [INFO] MetricsRoutes: ✈️ 10 routes calculées dans ce batch.
+[2025-11-10 10:05:55] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:56] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 10:05:56] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:56] [INFO] MetricsAirports: 🛬 Calculs terminés : 10 enregistrements d'arrivées.
+[2025-11-10 10:05:56] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:05:56] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 10:05:56] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 10:05:56] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 10:05:56] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 10:05:56] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 10:05:56] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 10:05:56] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 10:05:56] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 10:06:26] [INFO] ConsumerDask: 📦 Batch de 66 messages prêt pour traitement Dask.
+[2025-11-10 10:06:26] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 10:06:27] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 66, 'cancelled': 1, 'delayed': 29}
+[2025-11-10 10:06:27] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:06:27] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:06:27] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:06:27] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:06:27] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:06:27] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-11-10 10:06:27] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:06:27] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:06:28] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 66, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 10:06:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:06:28] [INFO] MetricsRoutes: ✈️ 11 routes calculées dans ce batch.
+[2025-11-10 10:06:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:06:29] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 10:06:29] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:06:29] [INFO] MetricsAirports: 🛬 Calculs terminés : 11 enregistrements d'arrivées.
+[2025-11-10 10:06:29] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:06:29] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 10:06:29] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 10:06:29] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 10:06:29] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 10:06:29] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 10:06:29] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 10:06:29] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 10:06:29] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 10:06:29] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-11-10 10:06:29] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-11-10 10:06:29] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-11-10 10:06:29] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
+[2025-11-10 10:07:49] [INFO] ConsumerDask: 🚀 Démarrage du consumer Dask...
+[2025-11-10 10:07:49] [INFO] KafkaClient: 🔌 Connexion à Kafka (['localhost:9092']) ...
+[2025-11-10 10:07:49] [INFO] KafkaClient: ✅ Connecté au topic Kafka 'flights'.
+[2025-11-10 10:07:49] [INFO] DaskClusterManager: 🖥️ Lancement d’un cluster Dask local...
+[2025-11-10 10:07:55] [INFO] DaskClusterManager: ✅ Cluster Dask initialisé : <Client: 'tcp://127.0.0.1:62347' processes=4 threads=4, memory=15.88 GiB>
+[2025-11-10 10:07:55] [INFO] MongoDBClient: ✅ Connecté à MongoDB — base : flights
+[2025-11-10 10:07:55] [INFO] ConsumerDask: 📡 En attente de messages Kafka...
+[2025-11-10 10:08:25] [INFO] ConsumerDask: 📦 Batch de 53 messages prêt pour traitement Dask.
+[2025-11-10 10:08:25] [INFO] ConsumerDask: ⚙️ Exécution des traitements Dask sur le batch...
+[2025-11-10 10:08:26] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 53, 'cancelled': 1, 'delayed': 26}
+[2025-11-10 10:08:26] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:27] [INFO] MetricsCancellations: 📊 Causes d’annulation calculées : {'A': 1, 'B': 0, 'C': 0, 'D': 0}
+[2025-11-10 10:08:27] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:27] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 53, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 10:08:27] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:28] [INFO] MetricsRoutes: ✈️ 10 routes calculées dans ce batch.
+[2025-11-10 10:08:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:28] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 10:08:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:28] [INFO] MetricsAirports: 🛬 Calculs terminés : 7 enregistrements d'arrivées.
+[2025-11-10 10:08:28] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:28] [INFO] ConsumerDask: 💾 Sauvegarde des métriques dans MongoDB...
+[2025-11-10 10:08:28] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 10:08:28] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 10:08:28] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 10:08:28] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 10:08:28] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 10:08:28] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 10:08:28] [INFO] ConsumerDask: ✅ Sauvegarde MongoDB terminée avec succès.
+[2025-11-10 10:08:31] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:08:31] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:08:31] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:08:31] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:08:31] [WARNING] ConsumerDask: 🛑 Interruption détectée — arrêt propre en cours...
+[2025-11-10 10:08:31] [INFO] ConsumerDask: ⏳ Traitement final du batch restant (11 messages)...
+[2025-11-10 10:08:32] [INFO] MetricsGlobal: ✅ Métriques globales calculées : {'total_flights': 11, 'cancelled': 0, 'delayed': 6}
+[2025-11-10 10:08:32] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:32] [INFO] MetricsCancellations: 🟢 Aucun vol annulé dans ce batch.
+[2025-11-10 10:08:32] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:33] [INFO] MetricsDayOfWeek: 📅 Répartition des vols par jour calculée : {1: 0, 2: 11, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+[2025-11-10 10:08:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:33] [INFO] MetricsRoutes: ✈️ 2 routes calculées dans ce batch.
+[2025-11-10 10:08:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:33] [INFO] MetricsCarriers: 🛫 Statistiques calculées pour 1 compagnies.
+[2025-11-10 10:08:33] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:34] [INFO] MetricsAirports: 🛬 Calculs terminés : 2 enregistrements d'arrivées.
+[2025-11-10 10:08:34] [INFO] DaskClusterManager: ✅ Tâche Dask exécutée avec succès.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: ✅ stats_global mise à jour avec succès.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: ✅ cancellations mises à jour avec succès.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: ✅ day_of_week mis à jour avec succès.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: ✅ routes mises à jour avec succès.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: ✅ carriers mises à jour avec succès.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: ✅ airports_monthly mis à jour avec succès.
+[2025-11-10 10:08:34] [INFO] ConsumerDask: ✅ Sauvegarde finale MongoDB réussie avant arrêt.
+[2025-11-10 10:08:34] [INFO] KafkaClient: 🛑 Kafka consumer arrêté proprement.
+[2025-11-10 10:08:34] [INFO] DaskClusterManager: 🛑 Client Dask arrêté proprement.
+[2025-11-10 10:08:34] [INFO] MongoDBClient: 🔒 Connexion MongoDB fermée proprement.
+[2025-11-10 10:08:34] [INFO] ConsumerDask: ✅ Consumer arrêté proprement.
