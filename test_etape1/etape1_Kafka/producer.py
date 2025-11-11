@@ -7,7 +7,7 @@ import os
 # ==============================
 #  PARAMÈTRES GÉNÉRAUX
 # ==============================
-DATASET_PATH = "D:\\Projet SDTD\\etape1_Kafka\\2007.csv"
+DATASET_PATH = "../dataset/2007.csv"
 TOPIC_NAME = "flights"
 CHUNK_SIZE = 500
 OFFSET_FILE = "producer_offset.txt"
