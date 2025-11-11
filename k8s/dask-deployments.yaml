@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dask-scheduler
+  namespace: flight-analyser
+  labels:
+    app: dask
+spec:
+  ports:
+    - port: 8786
+      name: tcp-scheduler
+    - port: 8787
+      name: dashboard
+  selector:
+    app: dask-scheduler
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dask-scheduler
+  namespace: flight-analyser
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dask-scheduler
+  template:
+    metadata:
+      labels:
+        app: dask-scheduler
+    spec:
+      containers:
+        - name: scheduler
+          image: daskdev/dask:2024.3.0
+          command: ["dask-scheduler"]
+          ports:
+            - containerPort: 8786
+            - containerPort: 8787
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dask-worker
+  namespace: flight-analyser
+spec:
+  replicas: 2 # configurable / scalable
+  selector:
+    matchLabels:
+      app: dask-worker
+  template:
+    metadata:
+      labels:
+        app: dask-worker
+    spec:
+      containers:
+        - name: worker
+          image: daskdev/dask:2024.3.0
+          command:
+            [
+              "dask-worker",
+              "--nthreads",
+              "2",
+              "--memory-limit",
+              "2GB",
+              "tcp://dask-scheduler:8786",
+            ]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "4Gi"
