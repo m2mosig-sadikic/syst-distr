@@ -1,0 +1,13 @@
+**/*.csv
+**/*.log
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+.vscode/
+**/.vscode/
+**/node_modules/
+**/package-lock.json
+**/.env
+**/.venv/
+**/venv/
+perso/
