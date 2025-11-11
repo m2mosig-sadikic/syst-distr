@@ -3,9 +3,12 @@
 **/__pycache__/
 **/.pytest_cache/
 **/*.py[cod]
-.vscode/
 **/.vscode/
 **/node_modules/
-**/packakage-lock.json
+**/package-lock.json
 **/.env
 **/.venv/
+**/*.log
+
+# Personal files not intended for sharing
+perso/
