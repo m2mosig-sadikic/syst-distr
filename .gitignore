@@ -1,0 +1,14 @@
+**/*.csv
+**/*.log
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+**/.vscode/
+**/node_modules/
+**/package-lock.json
+**/.env
+**/.venv/
+**/*.log
+
+# Personal files not intended for sharing
+perso/
