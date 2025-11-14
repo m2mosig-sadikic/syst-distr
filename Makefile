@@ -79,7 +79,21 @@ port-forward:
 	# wait for at least one frontend pod to be ready, then port-forward; tolerate failure so make doesn't abort
 	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=frontend --timeout=120s >/dev/null 2>&1 || true
 	@echo "[Make] Port-forwarding frontend svc to localhost:3000 (will keep running until you stop it)..."
-	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000
+	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000 &
+
+
+	@echo "[Make] Waiting for prometheus pod to be ready (120s)..."
+	# wait for at least one prometheus pod to be ready, then port-forward; tolerate failure so make doesn't abort
+	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=prometheus --timeout=120s >/dev/null 2>&1 || true
+	@echo "[Make] Port-forwarding prometheus svc to localhost:9090 (will keep running until you stop it)..."
+	-kubectl -n $(NAMESPACE) port-forward svc/prometheus 9090:9090 &
+	
+	
+	@echo "[Make] Waiting for grafana pod to be ready (120s)..."
+	# wait for at least one grafana pod to be ready, then port-forward; tolerate failure so make doesn't abort
+	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=grafana --timeout=120s >/dev/null 2>&1 || true
+	@echo "[Make] Port-forwarding grafana svc to localhost:4000 (will keep running until you stop it)..."
+	-kubectl -n $(NAMESPACE) port-forward svc/grafana 4000:4000 &
 
 logs:
 	@echo "[Make] Following logs (change label selector if needed)..."
