@@ -22,14 +22,56 @@ services:
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      # L'adresse à utiliser par les clients externes (producteur, consumer)
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "9092"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
 
   mongo:
     image: mongo:6.0
     container_name: mongo
     ports:
       - "27017:27017"
+
+  db_init:
+    build:
+      context: ./etape3_MongoDB
+    depends_on:
+      mongo:
+        condition: service_started
+    environment:
+      MONGO_URI: "mongodb://mongo:27017/"
+      MONGO_DB: "flights"
+
+  consumer:
+    build:
+      context: ./etape2_Dask
+    depends_on:
+      db_init:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_started
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+      KAFKA_TOPIC: "flights"
+      MONGO_URI: "mongodb://mongo:27017"
+      MONGO_DB: "flights"
+
+  producer:
+    build:
+      context: ./etape1_Kafka
+    depends_on:
+      db_init:
+        condition: service_completed_successfully
+      consumer:
+        condition: service_started
+    environment:
+      TOPIC_NAME: "flights"
+      BOOTSTRAP_SERVERS: "kafka:9092"

@@ -8,7 +8,8 @@ import os
 #  PARAMÈTRES GÉNÉRAUX
 # ==============================
 DATASET_PATH = "../dataset/2007.csv"
-TOPIC_NAME = "flights"
+TOPIC_NAME = os.getenv("TOPIC_NAME")
+BOOTSTRAP_SERVERS= os.getenv("BOOTSTRAP_SERVERS")
 CHUNK_SIZE = 500
 OFFSET_FILE = "producer_offset.txt"
 MESSAGE_DELAY = 0.5  # secondes entre deux messages
@@ -27,12 +28,12 @@ def save_last_offset(offset):
     """Sauvegarde la dernière ligne envoyée."""
     with open(OFFSET_FILE, "w") as f:
         f.write(str(offset))
+    print(f"saved:{offset}")
 
 # ==============================
 #  INITIALISATION DU PRODUCTEUR
 # ==============================
-producer = KafkaProducer(
-    bootstrap_servers=['localhost:9092'],
+producer = KafkaProducer(bootstrap_servers=[BOOTSTRAP_SERVERS],
     value_serializer=lambda v: json.dumps(v).encode('utf-8')
 )
 

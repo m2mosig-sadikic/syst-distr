@@ -191,7 +191,7 @@ Depuis la racine du projet **Projet SDTD**, executez :
 1. **Lancer Kafka, Zookeeper et MongoDB**
 
 ```bash
-docker-compose up -d
+docker compose up --build -d zookeeper kafka mongo
 ```
 
 2. **Vérifier les conteneurs actifs**
@@ -204,6 +204,8 @@ docker ps
 
 ```bash
 cd etape3_MongoDB
+export export MONGO_URI="mongodb://localhost:27017/"
+export MONGO_DB="flights"
 py db_init.py
 ```
 
@@ -211,6 +213,10 @@ py db_init.py
 
 ```bash
 cd etape2_Dask
+export KAFKA_BOOTSTRAP_SERVERS="localhost:9092"
+export KAFKA_TOPIC="flights"
+export MONGO_URI="mongodb://localhost:27017"
+export MONGO_DB="flights"
 python consumer_dask.py
 ```
 
@@ -218,7 +224,23 @@ python consumer_dask.py
 
 ```bash
 cd etape1_Kafka
+export TOPIC_NAME="flights"
+export BOOTSTRAP_SERVERS="kafka:9092"
 python producer.py
+```
+
+### ou alors..
+
+1. **tout lancer d'un coup**
+
+```bash
+docker compose up --build
+```
+
+2. **pour débuguer**
+
+```bash
+docker compose run --entrypoint bash <name>
 ```
 
 ---
