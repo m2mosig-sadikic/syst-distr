@@ -20,6 +20,8 @@ spec:
         - containerPort: 4000
           name: web
         env:
+        - name: GF_SERVER_HTTP_PORT
+          value: "4000"
         - name: GF_SECURITY_ADMIN_PASSWORD
           value: "admin"
         - name: GF_SECURITY_ADMIN_USER
