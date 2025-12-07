@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-init
+  namespace: flight-analyser
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: wait-for-mongo
+          image: busybox:1.35
+          command:
+            [
+              "sh",
+              "-c",
+              "until nc -z mongodb:27017; do echo waiting for mongo; sleep 2; done",
+            ]
+      containers:
+        - name: db-init
+          image: db_init:latest
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: MONGO_URI
+              value: "mongodb://mongodb-headless:27017/"

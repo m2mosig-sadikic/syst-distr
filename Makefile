@@ -34,7 +34,7 @@ help:
 	@echo "  make port-forward    # forward frontend svc to localhost:3000"
 	@echo "  make logs            # follow backend logs (adjust selector if needed)"
 
-start: start-minikube build-images minikube-load deploy #port-forward
+start: start-minikube build-images minikube-load deploy status #port-forward
 
 stop: undeploy stop-minikube 
 
@@ -77,7 +77,7 @@ minikube-load:
 deploy:
 	@echo "[Make] Applying k8s manifests in namespace $(NAMESPACE)..."
 	kubectl apply -f $(K8S_DIR)/namespace.yaml || true
-	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/
+	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)
 
 undeploy:
 	@echo "[Make] Deleting k8s resources..."
@@ -107,5 +107,5 @@ port-forward:
 	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000
 
 logs:
-	@echo "[Make] Following logs (change label selector if needed)..."
-	kubectl -n $(NAMESPACE) logs -l app=backend --tail=200 -f || true
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=consumer -f || true
