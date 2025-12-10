@@ -5,7 +5,15 @@ MINIKUBE_MEM  ?= 8192
 
 BACKEND_IMAGE   ?= backend:latest
 FRONTEND_IMAGE  ?= frontend:latest
+PRODUCER_IMAGE ?= producer:latest
+CONSUMER_IMAGE ?= consumer:latest
+DB_INIT_IMAGE ?= db_init:latest
+
+BACKEND_DIR ?= "./backend"
 FRONTEND_DIR    ?= "./frontend/Flight Analyser-Frontend"
+PRODUCER_DIR ?= "./test_etape1/etape1_Kafka"
+CONSUMER_DIR ?= "./test_etape1/etape2_Dask"
+DB_INIT_DIR ?= "./test_etape1/etape3_MongoDB"
 
 NAMESPACE ?= flight-analyser
 K8S_DIR   ?= k8s
@@ -26,9 +34,11 @@ help:
 	@echo "  make port-forward    # forward frontend svc to localhost:3000"
 	@echo "  make logs            # follow backend logs (adjust selector if needed)"
 
-start: start-minikube build-images minikube-load deploy #port-forward
+start: start-minikube build-images minikube-load deploy status #port-forward
 
 stop: undeploy stop-minikube 
+
+resume: start-minikube deploy
 
 start-minikube:
 	@echo "[Make] Starting minikube..."
@@ -42,17 +52,32 @@ build-frontend:
 	@echo "[Make] Building frontend image: $(FRONTEND_IMAGE)"
 	docker build -t $(FRONTEND_IMAGE) $(FRONTEND_DIR)
 
-build-images: build-backend build-frontend
+build-producer:
+	@echo "[Make] Building producer image: $(PRODUCER_IMAGE)"
+	docker build -t $(PRODUCER_IMAGE) $(PRODUCER_DIR)
+
+build-consumer:
+	@echo "[Make] Building consumer image: $(CONSUMER_IMAGE)"
+	docker build -t $(CONSUMER_IMAGE) $(CONSUMER_DIR)
+
+build-db-init:
+	@echo "[Make] Building db_init image: $(DB_INIT_IMAGE)"
+	docker build -t $(DB_INIT_IMAGE) $(DB_INIT_DIR)
+
+build-images: build-backend build-frontend build-producer build-consumer build-db-init
 
 minikube-load:
 	@echo "[Make] Loading images into minikube..."
 	minikube image load $(BACKEND_IMAGE) || true
 	minikube image load $(FRONTEND_IMAGE) || true
+	minikube image load $(PRODUCER_IMAGE) || true
+	minikube image load $(CONSUMER_IMAGE) || true
+	minikube image load $(DB_INIT_IMAGE) || true
 
 deploy:
 	@echo "[Make] Applying k8s manifests in namespace $(NAMESPACE)..."
 	kubectl apply -f $(K8S_DIR)/namespace.yaml || true
-	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/
+	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)
 
 undeploy:
 	@echo "[Make] Deleting k8s resources..."
@@ -65,11 +90,11 @@ stop-minikube:
 
 delete-minikube:
 	@echo "[Make] Deleting minikube..."
-	minikube delete || true
+	minikube delete --all || true
 
 clean: undeploy stop-minikube delete-minikube
 	@echo "[Make] Removing local images..."
-	docker image rm -f $(BACKEND_IMAGE) $(FRONTEND_IMAGE) || true
+	docker image rm -f $(BACKEND_IMAGE) $(FRONTEND_IMAGE) $(PRODUCER_IMAGE) $(CONSUMER_IMAGE) $(DB_INIT_IMAGE) || true
 
 status:
 	kubectl -n $(NAMESPACE) get all || true
@@ -96,5 +121,5 @@ port-forward:
 	-kubectl -n $(NAMESPACE) port-forward svc/grafana 4000:4000 &
 
 logs:
-	@echo "[Make] Following logs (change label selector if needed)..."
-	kubectl -n $(NAMESPACE) logs -l app=backend --tail=200 -f || true
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=consumer -f || true

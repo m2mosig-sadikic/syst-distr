@@ -10,8 +10,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ===========================================================
 #  KAFKA
 # ===========================================================
-KAFKA_BOOTSTRAP_SERVERS = ["localhost:9092"]
-KAFKA_TOPIC = "flights"
+KAFKA_BOOTSTRAP_SERVERS = [os.getenv("KAFKA_BOOTSTRAP_SERVERS")]
+KAFKA_TOPIC = os.getenv("KAFKA_TOPIC")
 
 # Taille du batch de messages à traiter avec Dask
 KAFKA_BATCH_SIZE = 100
@@ -34,8 +34,8 @@ DASK_IDLE_TIMEOUT = "60s"
 # ===========================================================
 #  MONGODB
 # ===========================================================
-MONGO_URI = "mongodb://localhost:27017"
-MONGO_DB = "flights"
+MONGO_URI = os.getenv("MONGO_URI")
+MONGO_DB = os.getenv("MONGO_DB")
 
 # ===========================================================
 #  LOGGING

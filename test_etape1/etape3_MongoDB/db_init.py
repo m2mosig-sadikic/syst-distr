@@ -8,9 +8,11 @@ Crée les collections et insère les structures de base
 
 import json
 from pymongo import MongoClient, ASCENDING
-from config.settings import MONGO_URI, MONGO_DB
+import os
 
 # Connexion
+MONGO_URI = os.getenv("MONGO_URI")
+MONGO_DB = os.getenv("MONGO_DB")
 try:
     client = MongoClient(MONGO_URI)
     db = client[MONGO_DB]
