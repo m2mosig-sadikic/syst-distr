@@ -17,7 +17,8 @@
 */
 
 // React
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import useFlightStats from "hooks/useFlightStats";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
@@ -62,6 +63,12 @@ function Dashboard() {
   const { cardContent } = gradients;
   const [selectedCity, setSelectedCity] = useState("New York");
   const [selectedMonth, setSelectedMonth] = useState("January");
+  const { stats, isConnected } = useFlightStats();
+
+  // Format numbers with commas
+  const formatNumber = (num) => {
+    return num.toLocaleString();
+  };
 
   const popularCities = [
     "New York",
@@ -227,21 +234,21 @@ function Dashboard() {
             <Grid item xs={12} sm={4} md={4} lg={4} xl={4}>
               <MiniStatisticsCard
                 title={{ text: "Total Flights", fontWeight: "regular" }}
-                count="53,000"
+                count={formatNumber(stats.total_flights)}
                 icon={{ color: "info", component: <IoMdAirplane size="22px" color="white" /> }}
               />
             </Grid>
             <Grid item xs={12} sm={4} md={4} lg={4} xl={4}>
               <MiniStatisticsCard
                 title={{ text: "Diverted Flights" }}
-                count="2,300"
+                count={formatNumber(stats.delayed)}
                 icon={{ color: "info", component: <TbRouteAltRight size="22px" color="white" /> }}
               />
             </Grid>
             <Grid item xs={12} sm={4} md={4} lg={4} xl={4}>
               <MiniStatisticsCard
                 title={{ text: "Cancelled Flights" }}
-                count="3,462"
+                count={formatNumber(stats.cancelled)}
                 icon={{ color: "info", component: <MdOutlineAirplanemodeInactive size="22px" color="white" /> }}
               />
             </Grid>
