@@ -86,7 +86,7 @@ def compute_metrics_carriers(ddf: dd.DataFrame) -> list:
         merged = total_ddf.merge(cancelled_ddf, on="UniqueCarrier", how="left")
         merged = merged.merge(delayed_ddf, on="UniqueCarrier", how="left")
 
-        merged = merged.fillna(0)
+        merged = merged.fillna(value={"cancelled": 0, "delayed": 0})
 
         # Conversion finale
         results = merged.compute().to_dict(orient="records")

@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-WORKDIR /kafka
+WORKDIR /mongo
 
 COPY db_init.py .
 COPY requirements.txt .
