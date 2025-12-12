@@ -94,7 +94,7 @@ delete-minikube:
 
 clean: undeploy stop-minikube delete-minikube
 	@echo "[Make] Removing local images..."
-	docker image rm -f $(BACKEND_IMAGE) $(FRONTEND_IMAGE) $(PRODUCER_IMAGE) $(CONSUMER_IMAGE) $(DB_INIT_IMAGE) || true
+# 	docker image rm -f $(BACKEND_IMAGE) $(FRONTEND_IMAGE) $(PRODUCER_IMAGE) $(CONSUMER_IMAGE) $(DB_INIT_IMAGE) || true
 
 status:
 	kubectl -n $(NAMESPACE) get all || true
@@ -108,4 +108,4 @@ port-forward:
 
 logs:
 	@echo "[Make] Following logs dask (consumer)"
-	kubectl -n $(NAMESPACE) logs -l app=consumer -f || true
+	kubectl -n $(NAMESPACE) logs -l app=zookeeper -f || true
