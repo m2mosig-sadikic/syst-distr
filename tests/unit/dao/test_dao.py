@@ -1,5 +1,5 @@
 import mongomock
-from app.dao.mango.stats_global_dao import StatsGlobalDAO
+from app.dao.mongo.stats_global_dao import StatsGlobalDAO
 import pytest
 
 @pytest.mark.asyncio

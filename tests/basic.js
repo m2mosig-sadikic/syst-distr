@@ -5,8 +5,11 @@ const ws = new WebSocket("ws://127.0.0.1:8000/ws/number");
 ws.onopen = () => {
     console.log("WebSocket connected!");
     // Example: send a JSON message to the server
-    ws.send(JSON.stringify({ command: "global_stats"}));
-};
+    ws.send(JSON.stringify({
+        command: "airport",
+        params: { month: 1, sort_order: "desc" }
+    }));
+    };
 
 // When a message is received from server
 ws.onmessage = (event) => {
