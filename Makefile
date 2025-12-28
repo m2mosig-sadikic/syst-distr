@@ -18,7 +18,14 @@ DB_INIT_DIR ?= "./test_etape1/etape3_MongoDB"
 NAMESPACE ?= flight-analyser
 K8S_DIR   ?= k8s
 
-.PHONY: help start start-minikube build-images build-backend build-frontend minikube-load deploy undeploy stop-minikube delete-minikube clean status port-forward logs stop
+# Variables Monitoring
+MONITORING_NAMESPACE ?= monitoring
+HELM_RELEASE_NAME    ?= monitoring-stack
+K8S_SRE_DIR          ?= k8s/sre
+
+.PHONY: help start start-minikube build-images build-backend build-frontend minikube-load deploy undeploy 	\
+		stop-minikube delete-minikube clean status port-forward logs stop  \
+		install-sre-tools deploy-sre port-forward-sre status-sre
 
 help:
 	@echo "Usage:"
@@ -107,19 +114,50 @@ port-forward:
 	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000 &
 
 
-	@echo "[Make] Waiting for prometheus pod to be ready (120s)..."
-	# wait for at least one prometheus pod to be ready, then port-forward; tolerate failure so make doesn't abort
-	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=prometheus --timeout=120s >/dev/null 2>&1 || true
-	@echo "[Make] Port-forwarding prometheus svc to localhost:9090 (will keep running until you stop it)..."
-	-kubectl -n $(NAMESPACE) port-forward svc/prometheus 9090:9090 &
 	
-	
-	@echo "[Make] Waiting for grafana pod to be ready (120s)..."
-	# wait for at least one grafana pod to be ready, then port-forward; tolerate failure so make doesn't abort
-	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=grafana --timeout=120s >/dev/null 2>&1 || true
-	@echo "[Make] Port-forwarding grafana svc to localhost:4000 (will keep running until you stop it)..."
-	-kubectl -n $(NAMESPACE) port-forward svc/grafana 4000:4000 &
 
 logs:
 	@echo "[Make] Following logs dask (consumer)"
 	kubectl -n $(NAMESPACE) logs -l app=consumer -f || true
+
+# SRE =======================================================================================
+
+# Installation de Helm et ajout du repo
+install-sre-tools:
+	@echo "[Make] Adding Prometheus Helm repo..."
+	helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+	helm repo update
+
+# Déploiement de la stack Prometheus/Grafana + Exporters
+deploy-sre: install-sre-tools
+	@echo "[Make] Deploying SRE Stack (Prometheus + Grafana)..."
+	helm upgrade --install $(HELM_RELEASE_NAME) prometheus-community/kube-prometheus-stack \
+		--namespace $(MONITORING_NAMESPACE) \
+		--create-namespace \
+		--set prometheus.prometheusSpec.serviceMonitorSelectorNilUsesHelmValues=false \
+		--set grafana.adminPassword=admin \
+		--set grafana.persistence.enabled=true \
+		--set grafana.persistence.storageClassName=standard \
+		--set grafana.persistence.size=2Gi
+	@echo "[Make] Applying Exporters and Monitors..."
+	kubectl apply -f k8s/sre/ || true
+
+
+# Port-forward pour SRE
+port-forward-sre:
+	@echo "[Make] Waiting for Prometheus..."
+	# On attend le pod avec le label spécifique à l'opérateur
+	kubectl -n monitoring wait --for=condition=ready pod -l prometheus=monitoring-stack-kube-prom-prometheus --timeout=120s || true
+	# Le nom exact du service est souvent celui-ci :
+	kubectl -n monitoring port-forward svc/monitoring-stack-kube-prom-prometheus 9090:9090 &
+	
+	@echo "[Make] Waiting for Grafana..."
+	kubectl -n monitoring wait --for=condition=ready pod -l app.kubernetes.io/name=grafana --timeout=120s || true
+	# Le nom du service généré par Helm est monitoring-stack-grafana (port 80 par défaut)
+	kubectl -n monitoring port-forward svc/monitoring-stack-grafana 4000:80 &
+
+status-sre:
+	kubectl -n $(MONITORING_NAMESPACE) get pods,svc
+
+# Lance l'appli ET le monitoring
+start-all: start deploy-sre port-forward-sre

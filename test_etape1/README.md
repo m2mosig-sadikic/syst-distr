@@ -1,248 +1,93 @@
-# Projet SDTD — Traitement Distribué de Données de Vols
+# syst distr
 
-## Objectifs du projet
 
-Ce projet vise à construire une **chaîne complète de traitement distribué** pour analyser des données de vols commerciaux américains en **temps réel**, à travers **trois étapes principales** :
 
-| Étape          | Technologie              | Objectif                                                                           |
-| :------------- | :----------------------- | :--------------------------------------------------------------------------------- |
-| **1. Kafka**   | Apache Kafka + Zookeeper | Simuler un flux de données en continu à partir d’un dataset CSV                    |
-| **2. Dask**    | Dask Distributed         | Traiter les messages Kafka de manière parallèle et calculer des métriques globales |
-| **3. MongoDB** | MongoDB NoSQL            | Stocker les résultats agrégés et assurer leur persistance                          |
+## Getting started
 
----
+To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
----
+Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Dataset utilisé
+## Add your files
 
-Le dataset provient d’un jeu de données public sur les **vols commerciaux américains (1987–2007)**.  
-Chaque ligne représente un vol, avec **29 attributs** décrivant ses caractéristiques et retards éventuels.
+- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
+- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
 
-| N°  | Nom               | Description                                                           |
-| --- | ----------------- | --------------------------------------------------------------------- |
-| 1   | Year              | 1987–2008                                                             |
-| 2   | Month             | 1–12                                                                  |
-| 3   | DayofMonth        | 1–31                                                                  |
-| 4   | DayOfWeek         | 1 (Lundi) – 7 (Dimanche)                                              |
-| 5   | DepTime           | Heure réelle de départ (local, hhmm)                                  |
-| 6   | CRSDepTime        | Heure prévue de départ (local, hhmm)                                  |
-| 7   | ArrTime           | Heure réelle d’arrivée (local, hhmm)                                  |
-| 8   | CRSArrTime        | Heure prévue d’arrivée (local, hhmm)                                  |
-| 9   | UniqueCarrier     | Code unique de la compagnie aérienne                                  |
-| 10  | FlightNum         | Numéro de vol                                                         |
-| 11  | TailNum           | Numéro de queue de l’avion                                            |
-| 12  | ActualElapsedTime | Durée réelle du vol (minutes)                                         |
-| 13  | CRSElapsedTime    | Durée prévue du vol (minutes)                                         |
-| 14  | AirTime           | Temps passé en vol (minutes)                                          |
-| 15  | ArrDelay          | Retard à l’arrivée (minutes)                                          |
-| 16  | DepDelay          | Retard au départ (minutes)                                            |
-| 17  | Origin            | Code IATA de l’aéroport d’origine                                     |
-| 18  | Dest              | Code IATA de destination                                              |
-| 19  | Distance          | Distance du vol (miles)                                               |
-| 20  | TaxiIn            | Durée de roulage à l’arrivée (minutes)                                |
-| 21  | TaxiOut           | Durée de roulage au départ (minutes)                                  |
-| 22  | Cancelled         | Vol annulé (1 = oui, 0 = non)                                         |
-| 23  | CancellationCode  | Raison d’annulation (A = compagnie, B = météo, C = NAS, D = sécurité) |
-| 24  | Diverted          | Vol détourné (1 = oui, 0 = non)                                       |
-| 25  | CarrierDelay      | Retard dû à la compagnie (minutes)                                    |
-| 26  | WeatherDelay      | Retard dû à la météo (minutes)                                        |
-| 27  | NASDelay          | Retard dû au système aérien (minutes)                                 |
-| 28  | SecurityDelay     | Retard dû à la sécurité (minutes)                                     |
-| 29  | LateAircraftDelay | Retard dû à l’avion précédent (minutes)                               |
-
----
-
----
-
-## Étape 1 — Kafka : Ingestion et streaming de données
-
-### Environnement
-
-Les services sont déployés via **Docker Compose** :
-
-- **Zookeeper** : service de coordination du cluster Kafka
-- **Kafka Broker** : gère le topic `flights`, sur lequel transitent les messages produits et consommés
-- **MongoDB** : stockage des données traitées
-
-Les échanges se font localement sur les ports :
-
-- `2181` → Zookeeper
-- `9092` → Kafka Broker
-- `27017`→ MongoDB
-
-### Producteur
-
-Le **producteur Kafka** lit de grands fichiers CSV de vols (`XXXX.csv`) et envoie les lignes sous forme de messages JSON dans le topic `flights`.
-
-Afin d’éviter de surcharger la mémoire, le producteur **divise le dataset en chunks de 500 lignes**.  
-Chaque chunk est envoyé progressivement avec un **délai de 0.5 seconde** entre deux messages, simulant ainsi un **flux de données en temps réel**.
-
-Le producteur gère également un **offset local** (`producer_offset.txt`) qui sauvegarde la dernière ligne envoyée.  
-Ainsi, en cas d’interruption ou redémarrage, l’envoi **reprend automatiquement** au bon endroit sans dupliquer les messages.
-
----
-
----
-
-## Étape 2 — Dask : Traitement distribué et stockage dans MongoDB
-
-### Objectif
-
-Cette étape assure le **traitement distribué des messages Kafka** en temps réel à l’aide de **Dask**, puis la **sauvegarde des métriques calculées** dans une base **MongoDB**.
-
-Le consommateur Dask agit comme une **orchestration centrale** :  
-il regroupe les messages Kafka en _batchs_, déclenche les calculs de métriques sur le cluster Dask, puis enregistre les résultats dans MongoDB.
-
-### Fonctionnement général
-
-1. **Lecture du flux Kafka**  
-   Le consumer Dask reçoit en continu les messages JSON produits par Kafka.  
-   Les messages sont temporairement accumulés dans un **batch** (par défaut 100 messages ou selon un délai `KAFKA_BATCH_TIMEOUT`).
-
-2. **Transformation en DataFrame distribuée**  
-   Chaque batch est converti en **DataFrame Pandas**, puis en **Dask DataFrame** (`dd.from_pandas(df, npartitions=4)`) pour permettre un **traitement parallèle**.
-
-3. **Calculs distribués des métriques**  
-   Le module Dask exécute plusieurs fonctions analytiques définies dans `processing/`, notamment :
-
-   - `compute_metrics_global` → total de vols, nombre de vols retardés / annulés
-   - `compute_metrics_cancellations` → analyse des causes d’annulation (A, B, C, D)
-   - `compute_metrics_dayofweek` → distribution des vols selon le jour de la semaine
-   - `compute_metrics_routes` → volume de vols par route (Origin–Dest)
-   - `compute_metrics_carriers` → statistiques par compagnie aérienne
-   - `compute_metrics_airports` → trafic par aéroport et par mois
-
-4. **Stockage des résultats dans MongoDB**  
-   Les résultats agrégés sont ensuite envoyés vers la base MongoDB via la classe `MongoDBClient`.
-
----
-
----
-
-## Étape 3 — MongoDB : Initialisation et stockage persistant des métriques
-
-### Objectif
-
-Cette dernière étape consiste à :
-
-- **Initialiser la base MongoDB** utilisée pour stocker les résultats du traitement Dask,
-- **Créer les collections et leurs index**,
-- **Vérifier la persistance des métriques** issues du pipeline Kafka → Dask → MongoDB.
-
-### Principe général
-
-MongoDB agit comme la **couche de stockage NoSQL** du projet.  
-Chaque métrique calculée par Dask est enregistrée dans une **collection dédiée** selon sa catégorie (globales, routes, compagnies, etc.).  
-Les écritures se font de manière **incrémentale (`$inc`)** et avec la stratégie **`upsert`**, permettant :
-
-- La mise à jour automatique des documents existants,
-- L’ajout de nouvelles entrées sans duplication,
-- Le maintien de l’historique des traitements.
-
-### Initialisation de la base (`db_init.py`)
-
-Le script `db_init.py` :
-
-1. **Se connecte à MongoDB** à l’aide des paramètres de `config/settings.py`,
-2. **Crée la base `flights`** si elle n’existe pas,
-3. **Insère des documents de base** dans chaque collection,
-4. **Met en place les index** nécessaires pour optimiser les requêtes.
-
-#### Collections initialisées
-
-| Collection         | Description                                      | Champ clé                                  | exemple                                                                                                     |
-| ------------------ | ------------------------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `stats_global`     | Statistiques globales                            | `total_flights`, `cancelled`, `delayed`    | `{'_id': 'global', 'cancelled': 9, 'delayed': 620, 'total_flights': 1390}`                                  |
-| `cancellations`    | Répartition des causes d’annulation              | `cause: A/B/C/D`, `count`                  | `{'_id': ObjectId('6903848b9bb02ffc824b12fe'), 'cause': 'A', 'count': 9}`                                   |
-| `day_of_week`      | Nombre de vols par jour de la semaine            | `day: 1–7`, `count`                        | `{'_id': ObjectId('6903848b9bb02ffc824b12fe'), 'cause': 'A', 'count': 9}`                                   |
-| `routes`           | Nombre de vols par route (origine → destination) | `origin`, `dest`,`flights`                 | `{'_id': ObjectId('690385053b587c435fea3354'),'dest': 'OAK','flights': 9,'origin': 'SNA'}`                  |
-| `carriers`         | Statistiques par compagnie aérienne              | `carrier`, `cancelled`, `delayed`, `total` | `{'_id': ObjectId('690384ee3b587c435fea334b'),'cancelled': 9,'carrier': 'WN','delayed': 620,'total': 1390}` |
-| `airports_monthly` | Trafic mensuel entrant par aéroport              | `year`, `month`, `airport`, `arrivals`     | `{'_id': ObjectId('690384ee3b587c435fea334d'),'airport': 'PDX','arrivals': 9,'month': 1,'year': 2007}`      |
-
-#### Index créés automatiquement
-
-| Collection         | Index                          |
-| ------------------ | ------------------------------ |
-| `cancellations`    | `("cause", ASCENDING)`         |
-| `day_of_week`      | `("day", ASCENDING)`           |
-| `routes`           | `("origin", "dest")`           |
-| `carriers`         | `("carrier")`                  |
-| `airports_monthly` | `("year", "month", "airport")` |
-
----
-
----
-
-## Journalisation et robustesse
-
-- Un **logger centralisé** (`core/logger.py`) trace toutes les étapes (Kafka → Dask → MongoDB).
-- Le programme gère les interruptions (`SIGINT`, `SIGTERM`) pour **arrêter proprement** le flux.
-- En cas d’erreur (Kafka, Dask, MongoDB), le consumer ferme les connexions de manière sécurisée.
-
----
-
----
-
-## Exécution du projet
-
-Depuis la racine du projet **Projet SDTD**, executez :
-
-1. **Lancer Kafka, Zookeeper et MongoDB**
-
-```bash
-docker compose up --build -d zookeeper kafka mongo
+```
+cd existing_repo
+git remote add origin https://gitlab.ensimag.fr/hautott/syst-distr.git
+git branch -M main
+git push -uf origin main
 ```
 
-2. **Vérifier les conteneurs actifs**
+## Integrate with your tools
 
-```bash
-docker ps
-```
+- [ ] [Set up project integrations](https://gitlab.ensimag.fr/hautott/syst-distr/-/settings/integrations)
 
-3. **Initier la base de données _flights_**
+## Collaborate with your team
 
-```bash
-cd etape3_MongoDB
-export export MONGO_URI="mongodb://localhost:27017/"
-export MONGO_DB="flights"
-py db_init.py
-```
+- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
+- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
+- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
+- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
+- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
 
-4. **Démarrer le consommateur**
+## Test and Deploy
 
-```bash
-cd etape2_Dask
-export KAFKA_BOOTSTRAP_SERVERS="localhost:9092"
-export KAFKA_TOPIC="flights"
-export MONGO_URI="mongodb://localhost:27017"
-export MONGO_DB="flights"
-python consumer_dask.py
-```
+Use the built-in continuous integration in GitLab.
 
-5. **Lancer le producteur**
+- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
+- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
+- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
+- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
+- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
-```bash
-cd etape1_Kafka
-export TOPIC_NAME="flights"
-export BOOTSTRAP_SERVERS="kafka:9092"
-python producer.py
-```
+***
 
-### ou alors..
+# Editing this README
 
-1. **tout lancer d'un coup**
+When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
 
-```bash
-docker compose up --build
-```
+## Suggestions for a good README
 
-2. **pour débuguer**
+Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-```bash
-docker compose run --entrypoint bash <name>
-```
+## Name
+Choose a self-explaining name for your project.
 
----
+## Description
+Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
----
+## Badges
+On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+
+## Visuals
+Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+
+## Installation
+Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+## Usage
+Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+
+## Support
+Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+
+## Roadmap
+If you have ideas for releases in the future, it is a good idea to list them in the README.
+
+## Contributing
+State if you are open to contributions and what your requirements are for accepting them.
+
+For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+
+You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+
+## Authors and acknowledgment
+Show your appreciation to those who have contributed to the project.
+
+## License
+For open source projects, say how it is licensed.
+
+## Project status
+If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
