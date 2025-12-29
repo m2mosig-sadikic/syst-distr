@@ -7,10 +7,10 @@ class ParamManager():
     
 
     def validate_params(self,params:dict):
-        for key,value in params.items():
-            if not key in self.allowed_params.keys():
+        for key,expected_type in self.allowed_params.items():
+            if not key in params.keys():
                 return False
-            if not isinstance(value,self.allowed_params[key]):
+            if not isinstance(params[key],expected_type):
                 return False
         return True
 

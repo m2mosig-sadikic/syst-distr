@@ -4,7 +4,7 @@ db.stats_global.insertOne({"total_flights": 3000, "cancelled": 2000, "delayed": 
 db.cancellations.insertOne({"cause": "A", "count": 2000 });
 db.cancellations.insertOne({"cause": "B", "count": 1000 });
 db.cancellations.insertOne({"cause": "C", "count": 900 });
-db.day_of_week.insertOne({1: 1000, 2: 1000, 3: 1000, 4: 2000, 5: 1000, 6: 2000, 7: 1000});
+db.day_of_week.insertMany([{"day":1, "count": 1000}, {"day":2, "count": 1000}, {"day":3, "count": 1000}, {"day":4, "count": 2000}, {"day":5, "count": 1000}, {"day":6, "count": 2000}, {"day":7, "count": 1000}]);
 
 db.carriers.insertMany([
     {"carrier": "WN", "total": 1200, "cancelled": 40, "delayed": 280},

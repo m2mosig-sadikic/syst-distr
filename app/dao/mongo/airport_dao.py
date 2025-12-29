@@ -22,7 +22,7 @@ class AirportsDAO(AirportsInterfaceDAO):
             }}
         ]
         
-        return self.db[AIRPORTS_COLLECTION].aggregate(pipeline).to_list(length=n)
+        return list(self.db[AIRPORTS_COLLECTION].aggregate(pipeline))
     
 
         

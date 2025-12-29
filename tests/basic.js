@@ -7,7 +7,7 @@ ws.onopen = () => {
     // Example: send a JSON message to the server
     ws.send(JSON.stringify({
         command: "airport",
-        params: { month: 1, sort_order: "desc" }
+        params: { month: 1, sort_order: "asc" }
     }));
     };
 

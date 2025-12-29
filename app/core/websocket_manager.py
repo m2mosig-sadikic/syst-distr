@@ -13,7 +13,7 @@ class WebsocketManager:
         self.connections.remove(ws)
     
     async def broadcast(self,message: dict):
-        for ws in self.connections:
+        for ws in self.connections[:]:
             try:
                 await ws.send_json(message)
             except:

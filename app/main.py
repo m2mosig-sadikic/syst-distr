@@ -66,5 +66,5 @@ number_websocket_controller=NumberWebsocketController(taskmanger_fonctionality_d
 
 app.include_router(number_websocket_controller.api_router,prefix="/ws")
 
-app.mount("/", StaticFiles(directory="build", html=True), name="frontend")
+#app.mount("/", StaticFiles(directory="build", html=True), name="frontend")
 
