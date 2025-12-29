@@ -5,3 +5,4 @@ uvicorn[standard]
 pytest
 mongomock
 pytest-asyncio
+httpx
