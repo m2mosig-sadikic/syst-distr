@@ -22,19 +22,33 @@ K8S_DIR   ?= k8s
 
 help:
 	@echo "Usage:"
-	@echo "  make start           # start minikube, build images, load and deploy" #and port-forward"
-	@echo "  make stop            # undeploy stop minikube"
-	@echo "  make start-minikube  # start minikube"
-	@echo "  make build-images    # build backend and frontend docker images"
-	@echo "  make minikube-load   # load images into minikube"
-	@echo "  make deploy          # kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/"
-	@echo "  make undeploy        # kubectl delete -f $(K8S_DIR)/ (and delete namespace)"
-	@echo "  make clean           # undeploy + stop + delete minikube + remove local images"
-	@echo "  make status          # kubectl get all -n $(NAMESPACE)"
-	@echo "  make port-forward    # forward frontend svc to localhost:3000"
-	@echo "  make logs            # follow backend logs (adjust selector if needed)"
+	@echo "  make start           		# start minikube, build images, load and deploy" #and port-forward"
+	@echo "  make stop            		# undeploy stop minikube"
+	@echo "  make start-minikube  		# start minikube"
+	@echo "  make build-images    		# build backend and frontend docker images"
+	@echo "  make minikube-load   		# load images into minikube"
+	@echo "  make deploy          		# kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/"
+	@echo "  make undeploy        		# kubectl delete -f $(K8S_DIR)/ (and delete namespace)"
+	@echo "  make clean           		# undeploy + stop + delete minikube + remove local images"
+	@echo "  make status          		# kubectl get all -n $(NAMESPACE)"
+	@echo "  make port-forward    		# forward frontend svc to localhost:3000"
+	@echo "  make logs-zookeeper		# follow zookeeper logs
+	@echo "  make logs-kafka			# follow kafka logs
+	@echo "  make logs-backend			# follow backend logs
+	@echo "  make logs-mongodb			# follow mongodb logs
+	@echo "  make logs-consumer			# follow consumer logs
+	@echo "  make logs-producer			# follow producer logs
+	@echo "  make logs-frontend			# follow frontend logs
 
 start: start-minikube build-images minikube-load deploy status #port-forward
+
+backend: start-minikube build-backend
+	minikube image load $(BACKEND_IMAGE) || true
+
+	kubectl apply -f $(K8S_DIR)/namespace.yaml || true
+	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/backend.yaml || true
+	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/db-init.yaml || true
+	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/mongodb.yaml || true
 
 stop: undeploy stop-minikube 
 
@@ -106,6 +120,31 @@ port-forward:
 	@echo "[Make] Port-forwarding frontend svc to localhost:3000 (will keep running until you stop it)..."
 	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000
 
-logs:
+logs-zookeeper:
 	@echo "[Make] Following logs dask (consumer)"
 	kubectl -n $(NAMESPACE) logs -l app=zookeeper -f || true
+
+logs-kafka:
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=kafka -f || true
+
+logs-backend:
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=backend -f || true
+
+logs-mongodb:
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=mongodb -f || true
+
+logs-consumer:
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=consumer -f || true
+
+logs-producer:
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=producer -f || true
+
+logs-frontend:
+	@echo "[Make] Following logs dask (consumer)"
+	kubectl -n $(NAMESPACE) logs -l app=frontend -f || true
+# 	kubectl -n flight-analyser logs -l app=backend -f || true
