@@ -12,8 +12,11 @@ A comprehensive React-based dashboard for analyzing flight data and airport stat
 1. **Clone the repository**
   cd Flight Analyser-Frontend
 
-2. **Install dependencies**
+2. **Add .env file**
+  Create a .env file and add the following variable: REACT_APP_WS_URL to store the backend url
+
+3. **Install dependencies**
   npm install
 
-3. **Start the development server**
+4. **Start the development server**
   npm start

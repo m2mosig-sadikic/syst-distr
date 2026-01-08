@@ -1,11 +1,12 @@
 FROM python:3.11-slim
 
+WORKDIR /dataset
+COPY ./dataset/2007.csv .
+
 WORKDIR /kafka
 
 COPY producer.py .
 COPY requirements.txt .
-
-COPY ./dataset/2007.csv ./dataset/2007.csv
 
 ENV TOPIC_NAME="flights"
 ENV BOOTSTRAP_SERVERS='host.docker.internal:9092'

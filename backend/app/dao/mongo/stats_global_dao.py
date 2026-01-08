@@ -5,5 +5,5 @@ class StatsGlobalDAO(StatsGlobalInterfaceDAO):
     def __init__(self,db):
         self.db=db
     async def find_all(self) -> dict:
-        return self.db[STATS_GLOBAL_COLLECTION].find_one({},{"_id":0}) # on enlève le _id générique de mangodb
-        return {"hello":"this is a test"}
+        return self.db[STATS_GLOBAL_COLLECTION].find_one({},{"_id":0}) # on enlève le _id générique de mongodb
+        

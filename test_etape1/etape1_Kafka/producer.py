@@ -7,7 +7,7 @@ import os
 # ==============================
 #  PARAMÈTRES GÉNÉRAUX
 # ==============================
-DATASET_PATH = "./dataset/2007.csv"
+DATASET_PATH = "../dataset/2007.csv"
 TOPIC_NAME = os.getenv("TOPIC_NAME")
 BOOTSTRAP_SERVERS= os.getenv("BOOTSTRAP_SERVERS")
 CHUNK_SIZE = 500

@@ -1,46 +1,78 @@
 from app.core.tasks_manager import TaskManager
-from fastapi import APIRouter, WebSocketDisconnect,WebSocket
+from fastapi import APIRouter, WebSocketDisconnect, WebSocket
 from app.core.logger import logger
 
 
-class NumberWebsocketController():
-    def __init__(self,stat_global_task_manager:TaskManager):
-        self.stat_global_task_manager=stat_global_task_manager
-        logger.info("NumberWebsocketController.__init__ : Starting the api_route configuration")
-        self.api_router=APIRouter()
-        self.api_router.add_api_websocket_route("/number",self.number_websocket_manager)
-        logger.info("NumberWebsocketController.__init__ : Ending the api_route configuration")
+async def manage_connection(ws, task_manager: TaskManager, params: dict):
+    try:
+        first_data = await task_manager.data_function(**params)
+        await ws.send_json(first_data)
+        logger.info("NumberWebsocketController : Sent initial data to the user")
+    except Exception as e:
+        logger.exception("NumberWebsocketController : Failed to fetch first data")
+        await ws.send_json({"error": "failed to fetch data"})
+        return None
 
-    async def number_websocket_manager(self,ws: WebSocket):
-        logger.info("NumberWebsocketController.number_websocket_manager : New WebSocket connection")
-        ws_manager=self.stat_global_task_manager.websocket_manager
+    ws_manager = await task_manager.start_broadcasting(params, ws)
+    logger.info("NumberWebsocketController : Started data broadcasting")
+    return ws_manager
+
+
+class NumberWebsocketController:
+    def __init__(self, taskmanger_fonctionality_dict: dict[str, TaskManager]):
+        self.taskmanger_fonctionality_dict = taskmanger_fonctionality_dict
+        logger.info("NumberWebsocketController.__init__ : Configuring routes")
+
+        self.api_router = APIRouter()
+        self.api_router.add_api_websocket_route(
+            "/number", self.number_websocket_manager
+        )
+
+    async def number_websocket_manager(self, ws: WebSocket):
+        logger.info("NumberWebsocketController : New WebSocket connection")
+        ws_manager = None
+
         await ws.accept()
-        logger.info("NumberWebsocketController.number_websocket_manager : The new WebSocket connection was accepted")
+        logger.info("NumberWebsocketController : WebSocket accepted")
+
         try:
+            received_data = await ws.receive_json()
+
+            if (
+                "command" not in received_data
+                or received_data["command"] not in self.taskmanger_fonctionality_dict
+            ):
+                logger.warning("NumberWebsocketController : Wrong command")
+                await ws.send_json({"error": "wrong command"})
+                return
+
+            command = received_data["command"]
+            task_manager = self.taskmanger_fonctionality_dict[command]
+
+            params = received_data.get("params", {})
+            if not task_manager.param_manager.validate_params(params):
+                logger.warning("NumberWebsocketController : Wrong Params")
+                await ws.send_json({"error": "wrong params"})
+                return
+
+            logger.info("NumberWebsocketController : Received command %s", command)
+
+            ws_manager = await manage_connection(ws, task_manager, params)
+
+            if ws_manager is None:
+                return
+
             while True:
-                received_data= await ws.receive_json()
-                match received_data["command"]:
-                    case "global_stats":
-                        logger.info("NumberWebsocketController.number_websocket_manager : Received global_stats command")
-                        first_data=await self.stat_global_task_manager.data_function()
-                        await ws.send_json(first_data)
-                        logger.info("NumberWebsocketController.number_websocket_manager : Sent the first time data to the user")
-                        await ws_manager.connect(ws)
-                        logger.info("NumberWebsocketController.number_websocket_manager : Added the connection to the websocket manager")
-                        logger.info("NumberWebsocketController.number_websocket_manager : Starting the data Brodcast")
-                        await self.stat_global_task_manager.start_broadcasting()
-                    case _:
-                        logger.warning("NumberWebsocketController.number_websocket_manager : User provided a wrong command")
-                        await ws.send_json({"error":"wrong command"})
-                        return
+                await ws.receive_text()
+
         except WebSocketDisconnect:
-            logger.warning("NumberWebsocketController.number_websocket_manager : Socket got disconnected")
+            logger.warning("NumberWebsocketController : WebSocket disconnected")
+
+        except Exception:
+            logger.warning("NumberWebsocketController : Unkown")
+
+
         finally:
-            await ws_manager.disconnect(ws)
-            logger.warning("NumberWebsocketController.number_websocket_manager : Removed the WebSocket from the WebSoketManager")
-
-
-            
-
-
-
+            if ws_manager and ws in ws_manager.connections:
+                await ws_manager.disconnect(ws)
+                logger.info("NumberWebsocketController : WebSocket removed from manager")
