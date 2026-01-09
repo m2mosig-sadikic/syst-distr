@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-kafka
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1" # import auto
+data:
+    kafka.json: |
+      { todo }
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-mongodb
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+    mongodb.json: |
+      {todo}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-nodes
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+    nodes.json: |
+      {todo}

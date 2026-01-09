@@ -148,7 +148,6 @@ port-forward-sre:
 	@echo "[Make] Waiting for Prometheus..."
 	# On attend le pod avec le label spécifique à l'opérateur
 	kubectl -n monitoring wait --for=condition=ready pod -l prometheus=monitoring-stack-kube-prom-prometheus --timeout=120s || true
-	# Le nom exact du service est souvent celui-ci :
 	kubectl -n monitoring port-forward svc/monitoring-stack-kube-prom-prometheus 9090:9090 &
 	
 	@echo "[Make] Waiting for Grafana..."
