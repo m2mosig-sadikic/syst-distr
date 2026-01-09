@@ -6,8 +6,8 @@ ws.onopen = () => {
     console.log("WebSocket connected!");
     // Example: send a JSON message to the server
     ws.send(JSON.stringify({
-        command: "airport",
-        params: { month: 1, sort_order: "asc" }
+        command: "airport_by_name",
+        params: { airport: "ATL" }
     }));
     };
 
