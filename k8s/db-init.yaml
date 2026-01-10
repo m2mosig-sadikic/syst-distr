@@ -19,8 +19,8 @@ spec:
             ]
       containers:
         - name: db-init
-          image: db_init:latest
-          imagePullPolicy: Never
+          image: europe-west1-docker.pkg.dev/flight-analyser-365423/flight-analyser/db_init:latest
+          imagePullPolicy: Always
           envFrom:
             - configMapRef:
                 name: app-config

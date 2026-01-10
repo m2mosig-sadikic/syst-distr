@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: backend
-          image: backend:latest
-          imagePullPolicy: Never
+          image: europe-west1-docker.pkg.dev/flight-analyser-365423/flight-analyser/backend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           env:
