@@ -16,9 +16,10 @@ spec:
       containers:
       - name: mongodb-exporter
         image: bitnami/mongodb-exporter:latest
-        env:
-        - name: MONGODB_URI
-          value: "mongodb://mongodb.flight-analyser.svc.cluster.local:27017" # service Mongo
+        args: 
+          - --mongodb.uri=mongodb://mongodb.flight-analyser.svc.cluster.local:27017
+          - --collect-all  
+          - --compatible-mode 
         ports:
         - containerPort: 9216
 ---
