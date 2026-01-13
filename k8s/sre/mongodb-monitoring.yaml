@@ -18,7 +18,7 @@ spec:
         image: bitnami/mongodb-exporter:latest
         env:
         - name: MONGODB_URI
-          value: "mongodb://mongodb-service:27017" # service Mongo
+          value: "mongodb://mongodb.flight-analyser.svc.cluster.local:27017" # service Mongo
         ports:
         - containerPort: 9216
 ---
