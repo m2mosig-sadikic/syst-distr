@@ -45,12 +45,25 @@ function Dashboard() {
   const { stats } = useFlightStats();
 
   const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
 
   const { weeklyData, isLoading: weeklyLoading } = useDayOfWeekFlightsWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
   });
 
   // Memoize weekly bar chart data
@@ -145,21 +158,33 @@ function Dashboard() {
     []
   );
 
-
   // Fetch available airports
   const { airports, isLoading: airportsLoading } = useAirportListWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
   });
 
   // Fetch monthly data for selected airport
   const { monthlyData, isLoading: lineChartLoading } = useAirportFlightsByMonthWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
     selectedAirport,
   });
 
   // Fetch top 10 airports by month
-  const { airportCategories, airportValues, isLoading: barChartLoading } = useTop10AirportsByMonthWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+  const {
+    airportCategories,
+    airportValues,
+    isLoading: barChartLoading,
+  } = useTop10AirportsByMonthWS({
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
     selectedMonth,
     sortOrder: "desc",
     topN: 10,
@@ -260,7 +285,10 @@ function Dashboard() {
               <MiniStatisticsCard
                 title={{ text: "Cancelled Flights" }}
                 count={formatNumber(stats.cancelled)}
-                icon={{ color: "info", component: <MdOutlineAirplanemodeInactive size="22px" color="white" /> }}
+                icon={{
+                  color: "info",
+                  component: <MdOutlineAirplanemodeInactive size="22px" color="white" />,
+                }}
               />
             </Grid>
           </Grid>
@@ -271,7 +299,12 @@ function Dashboard() {
             <Grid item xs={12} lg={6} xl={7}>
               <Card>
                 <VuiBox sx={{ height: "100%" }}>
-                  <VuiBox display="flex" alignItems="center" justifyContent="space-between" mb="20px">
+                  <VuiBox
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    mb="20px"
+                  >
                     <VuiTypography variant="lg" color="white" fontWeight="bold">
                       Total Flights by Airport Overview
                     </VuiTypography>
@@ -372,7 +405,12 @@ function Dashboard() {
             <Grid item xs={12} lg={6} xl={5}>
               <Card>
                 <VuiBox>
-                  <VuiBox display="flex" alignItems="center" justifyContent="space-between" mb="20px">
+                  <VuiBox
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    mb="20px"
+                  >
                     <VuiTypography variant="lg" color="white" fontWeight="bold">
                       Top 10 Airports Most Visited
                     </VuiTypography>
@@ -440,7 +478,11 @@ function Dashboard() {
                     mb="24px"
                     height="285px"
                     sx={{
-                      background: linearGradient(cardContent.main, cardContent.state, cardContent.deg),
+                      background: linearGradient(
+                        cardContent.main,
+                        cardContent.state,
+                        cardContent.deg
+                      ),
                       borderRadius: "20px",
                       position: "relative",
                     }}

@@ -12,7 +12,9 @@ const useCarrierStats = () => {
     const loadedCountRef = useRef(0);
 
     useEffect(() => {
-        const WS_URL = process.env.REACT_APP_WS_URL || 'ws://127.0.0.1:8000/ws/number';
+        const WS_URL = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+    ? "ws://127.0.0.1:8000/ws/number"
+    : " ws://" + window.location.host + "/ws/number";
 
         loadedCountRef.current = 0;
         setIsLoading(true);
