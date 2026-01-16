@@ -20,14 +20,15 @@ DB_INIT_IMAGE   := $(REGISTRY)/db_init:latest
 
 BACKEND_DIR ?= "./backend"
 FRONTEND_DIR    ?= "./frontend/Flight Analyser-Frontend"
-PRODUCER_DIR ?= "./test_etape1/etape1_Kafka"
-CONSUMER_DIR ?= "./test_etape1/etape2_Dask"
-DB_INIT_DIR ?= "./test_etape1/etape3_MongoDB"
+TRAITEMENT_DIR ?= "./test_etape1/"
+PRODUCER_DIR ?= "${TRAITEMENT_DIR}etape1_Kafka"
+CONSUMER_DIR ?= "${TRAITEMENT_DIR}etape2_Dask"
+DB_INIT_DIR ?= "${TRAITEMENT_DIR}etape3_MongoDB"
+
+INFRA_DIR ?= "./infra"
 
 NAMESPACE ?= flight-analyser
 K8S_DIR   ?= k8s
-
-INFRA_DIR ?= "./infra"
 
 
 
