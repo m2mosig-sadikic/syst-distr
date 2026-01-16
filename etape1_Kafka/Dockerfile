@@ -4,8 +4,8 @@ WORKDIR /dataset
 COPY dataset/2007.csv .
 
 WORKDIR /kafka
-COPY etape1_Kafka/producer.py .
-COPY etape1_Kafka/requirements.txt .
+COPY producer.py .
+COPY requirements.txt .
 
 ENV TOPIC_NAME="flights"
 ENV BOOTSTRAP_SERVERS="kafka:9092"

@@ -66,8 +66,7 @@ services:
 
   producer:
     build:
-      context: .
-      dockerfile: etape1_Kafka/Dockerfile
+      context: ./etape1_Kafka
     depends_on:
       db_init:
         condition: service_completed_successfully
