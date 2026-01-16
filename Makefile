@@ -6,6 +6,7 @@ MINIKUBE_MEM  ?= 8192
 # ima
 PROJECT_ID ?= flight-analyser-365423
 REGION ?= europe-west1
+ZONE ?= europe-west1-b
 REPO ?= flight-analyser
 
 REGISTRY := $(REGION)-docker.pkg.dev/$(PROJECT_ID)/$(REPO)
@@ -25,6 +26,10 @@ DB_INIT_DIR ?= "./test_etape1/etape3_MongoDB"
 
 NAMESPACE ?= flight-analyser
 K8S_DIR   ?= k8s
+
+INFRA_DIR ?= "./infra"
+
+
 
 .PHONY: help start start-minikube build-images build-backend build-frontend minikube-load deploy undeploy stop-minikube delete-minikube clean status port-forward logs stop
 
@@ -126,13 +131,26 @@ get-ip:
 	@ echo "==============================="
 	@ while [[ -z $$IP || $$IP == "<pending>" ]]; do \
 		sleep 1; \
-	 	IP=$$(kubectl get svc -n flight-analyser | grep frontend-service | awk '{print $$4}'); \
+	 	IP=$$(kubectl get svc -n ${NAMESPACE} | grep frontend-service | awk '{print $$4}'); \
 	  done;\
-	  echo "go to http://$$IP/"
+	  echo "go to http://$$IP/dashboard"
 
-start-server: build-images push-images deploy status get-ip
+# test-log:
+# 	echo "waiting for frontend"
+# 	@bash -c '\
+# 	kubectl -n flight-analyser logs -l app=frontend -f > /dev/null & \
+# 	KPID=$$!; \
+# 	while read -r line; do \
+# 	  if echo "$$line" | grep -q "http://localhost:3000/"; then \
+# 	    kill $$KPID; \
+# 	    break; \
+# 	  fi; \
+# 	done < <(kubectl -n flight-analyser logs -l app=frontend -f) \
+	'
+
+start-server: build-images push-images deploy status test-log get-ip
 	
-resume-server: deploy status get-ip
+resume-server: deploy status test-log get-ip
 
 
 undeploy:
@@ -151,6 +169,18 @@ delete-minikube:
 clean: undeploy stop-minikube delete-minikube
 	@echo "[Make] Removing local images..."
 # 	docker image rm -f $(BACKEND_IMAGE) $(FRONTEND_IMAGE) $(PRODUCER_IMAGE) $(CONSUMER_IMAGE) $(DB_INIT_IMAGE) || true
+
+setup:
+	gcloud auth application-default login
+	cd ${INFRA_DIR}; terraform init; terraform plan; terraform apply
+	gcloud container clusters get-credentials flight-analyser-gke \
+			--zone ${ZONE} \
+  			--project ${PROJECT_ID}
+
+
+unsetup:
+	gcloud container clusters delete flight-analyser-gke --zone ${ZONE}
+
 
 status:
 	kubectl -n $(NAMESPACE) get all || true
@@ -190,3 +220,6 @@ logs-frontend:
 	@echo "[Make] Following logs dask (consumer)"
 	kubectl -n $(NAMESPACE) logs -l app=frontend -f || true
 # 	kubectl -n flight-analyser logs -l app=backend -f || true
+
+# kubectl -n flight-analyser logs -l app=frontend -f | while read -r line; do if [ -n "$(echo $line | grep http://localhost:3000/)" ]; then echo "0"; fi; done
+
