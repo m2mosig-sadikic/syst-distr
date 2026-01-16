@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-WORKDIR /dataset
+WORKDIR /kafka/dataset
 COPY dataset/2007.csv .
 
 WORKDIR /kafka
