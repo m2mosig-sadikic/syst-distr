@@ -20,7 +20,7 @@ DB_INIT_IMAGE   := $(REGISTRY)/db_init:latest
 
 BACKEND_DIR ?= "./backend"
 FRONTEND_DIR    ?= "./frontend/Flight Analyser-Frontend"
-TRAITEMENT_DIR ?= "./test_etape1/"
+TRAITEMENT_DIR ?= "./traitement/"
 PRODUCER_DIR ?= "${TRAITEMENT_DIR}etape1_Kafka"
 CONSUMER_DIR ?= "${TRAITEMENT_DIR}etape2_Dask"
 DB_INIT_DIR ?= "${TRAITEMENT_DIR}etape3_MongoDB"
