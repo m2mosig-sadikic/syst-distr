@@ -60,7 +60,10 @@ function Dashboard() {
   ];
 
   const { weeklyData, isLoading: weeklyLoading } = useDayOfWeekFlightsWS({
-    url: "ws://" + window.location.host + "/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
   });
 
   // Memoize weekly bar chart data
@@ -157,12 +160,18 @@ function Dashboard() {
 
   // Fetch available airports
   const { airports, isLoading: airportsLoading } = useAirportListWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
   });
 
   // Fetch monthly data for selected airport
   const { monthlyData, isLoading: lineChartLoading } = useAirportFlightsByMonthWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
     selectedAirport,
   });
 
@@ -172,7 +181,10 @@ function Dashboard() {
     airportValues,
     isLoading: barChartLoading,
   } = useTop10AirportsByMonthWS({
-    url: process.env.REACT_APP_WS_URL || "ws://127.0.0.1:8000/ws/number",
+    url:
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number",
     selectedMonth,
     sortOrder: "desc",
     topN: 10,

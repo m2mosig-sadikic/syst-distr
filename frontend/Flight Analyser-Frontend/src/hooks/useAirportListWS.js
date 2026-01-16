@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 export default function useAirportListWS({
-  url = "ws://" + window.location.host + "/ws/number",
+  url = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+    ? "ws://127.0.0.1:8000/ws/number"
+    : " ws://" + window.location.host + "/ws/number",
 } = {}) {
   const wsRef = useRef(null);
   const [airports, setAirports] = useState([]);

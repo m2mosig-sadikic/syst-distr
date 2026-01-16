@@ -10,7 +10,10 @@ const useFlightStats = () => {
   const wsRef = useRef(null);
 
   useEffect(() => {
-    const WS_URL = "ws://" + window.location.host + "/ws/number";
+    const WS_URL =
+      window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+        ? "ws://127.0.0.1:8000/ws/number"
+        : " ws://" + window.location.host + "/ws/number";
 
     const connectWebSocket = () => {
       const ws = new WebSocket(WS_URL);
