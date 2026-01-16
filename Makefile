@@ -81,7 +81,7 @@ push-backend:
 
 build-frontend:
 	@echo "[Make] Building frontend image: $(FRONTEND_IMAGE)"
-	docker build -t $(FRONTEND_IMAGE) $(FRONTEND_DIR)
+	docker build --build-arg REACT_APP_WS_URL=ws://backend-service:8000/ws/number -t $(FRONTEND_IMAGE) $(FRONTEND_DIR)
 
 push-frontend:
 	docker push $(FRONTEND_IMAGE)
@@ -148,9 +148,9 @@ get-ip:
 # 	done < <(kubectl -n flight-analyser logs -l app=frontend -f) \
 	'
 
-start-server: build-images push-images deploy status test-log get-ip
+start-server: build-images push-images deploy status get-ip
 	
-resume-server: deploy status test-log get-ip
+resume-server: deploy status get-ip
 
 
 undeploy:
