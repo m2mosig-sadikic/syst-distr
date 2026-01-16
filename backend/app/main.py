@@ -46,6 +46,7 @@ metrics_cancellation_param_manager=ParamManager({})
 day_of_week_param_manager=ParamManager({})
 carriers_param_manager=ParamManager({"order_by":str,"sort_order":str})
 airport_param_manager=ParamManager({"month":int,"sort_order":str})
+airport_by_name_param_manager=ParamManager({"airport":str})
 
 
 stats_global_websocket_manager=TaskManager(number_visual_service.get_stats_global, stats_global_param_manager)
@@ -53,13 +54,15 @@ metrics_cancellation_websocket_manager=TaskManager(number_visual_service.get_met
 day_of_week_websocket_manager=TaskManager(number_visual_service.get_day_of_week, day_of_week_param_manager)
 carriers_websocket_manager=TaskManager(number_visual_service.get_carriers, carriers_param_manager)
 airport_websocket_manager=TaskManager(number_visual_service.get_airport,airport_param_manager)
+airport_by_name_websocket_manager=TaskManager(number_visual_service.get_airport_by_name,airport_by_name_param_manager)
 
 taskmanger_fonctionality_dict={
     "global_stats":stats_global_websocket_manager,
     "metric_cancellations":metrics_cancellation_websocket_manager,
     "day_of_week":day_of_week_websocket_manager,
     "carriers":carriers_websocket_manager,
-    "airport":airport_websocket_manager
+    "airport":airport_websocket_manager,
+    "airport_by_name":airport_by_name_websocket_manager
 }
 
 number_websocket_controller=NumberWebsocketController(taskmanger_fonctionality_dict)

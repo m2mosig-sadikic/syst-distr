@@ -24,5 +24,29 @@ class AirportsDAO(AirportsInterfaceDAO):
         
         return list(self.db[AIRPORTS_COLLECTION].aggregate(pipeline))
     
+    async def get_average_month_arrival_by_airport(self,airport:str)-> list:
+        pipeline=[
+            {
+                "$match": {
+                "airport": airport
+                }
+            },
+            {
+                "$group": {
+                "_id": "$month",
+                "avg_arrivals": { "$avg": "$arrivals" }
+                }
+            },
+            {   "$project": {
+                "_id": 0,
+                "avg_arrivals": 1,
+                "month": "$_id"
+            }
+            },  
+            {"$sort": {
+                "month": 1
+            }
+            }
+            ]
+        return list(self.db[AIRPORTS_COLLECTION].aggregate(pipeline))
 
-        
