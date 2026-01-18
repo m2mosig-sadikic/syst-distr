@@ -198,7 +198,7 @@ port-forward:
 	# wait for at least one frontend pod to be ready, then port-forward; tolerate failure so make doesn't abort
 	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=frontend --timeout=120s >/dev/null 2>&1 || true
 	@echo "[Make] Port-forwarding frontend svc to localhost:3000 (will keep running until you stop it)..."
-	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000
+	kubectl -n $(NAMESPACE) port-forward service/frontend-service 3000:80
 
 logs-zookeeper:
 	@echo "[Make] Following logs dask (consumer)"

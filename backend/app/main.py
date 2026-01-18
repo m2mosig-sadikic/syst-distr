@@ -17,13 +17,22 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
+# sre
+from prometheus_fastapi_instrumentator import Instrumentator
+from prometheus_client import Histogram
 
+# On mesure ici le temps de traversée du pipeline
+PIPELINE_LATENCY = Histogram(
+    "pipeline_duration_seconds", 
+    "Temps total de traitement d'une donnee de bout en bout"
+)
 
 
 
 
 app = FastAPI()
 
+Instrumentator().instrument(app).expose(app)
 
 app.add_middleware(
     CORSMiddleware,
