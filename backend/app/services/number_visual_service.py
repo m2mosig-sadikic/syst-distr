@@ -43,4 +43,7 @@ class NumberVisualService:
         
         int_sort_order=1 if (sort_order=="asc") else -1
         return await self.airport_dao.get_top_bottom_by_arrivals_average(int_sort_order,month)
+    
+    async def get_airport_by_name(self,airport:str):
+        return await self.airport_dao.get_average_month_arrival_by_airport(airport)
 

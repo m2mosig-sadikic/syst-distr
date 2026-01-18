@@ -93,3 +93,29 @@ async def test_find_all_returns_correct_data():
     empty_data=await airports_dao.get_top_bottom_by_arrivals_average(1,6)
 
     assert len(empty_data)==0
+
+@pytest.mark.asyncio
+async def test_get_average_month_arrival_by_airport():
+    mock_client = mongomock.MongoClient()
+    mock_db = mock_client["test_db"]
+
+    mock_db[AIRPORTS_COLLECTION].insert_many([
+        {"year": 2023, "month": 1, "airport": "ATL", "arrivals": 1200},
+        {"year": 2022, "month": 1, "airport": "ATL", "arrivals": 1150},
+        {"year": 2023, "month": 2, "airport": "ATL", "arrivals": 1250},
+        {"year": 2022, "month": 2, "airport": "ATL", "arrivals": 1200},
+    ])
+
+    airports_dao = AirportsDAO(mock_db)
+
+    result = await airports_dao.get_average_month_arrival_by_airport("ATL")
+
+    assert isinstance(result, list)
+
+    assert len(result) == 2
+
+    assert result[0]["month"] == 1
+    assert result[1]["month"] == 2
+
+    assert result[0]["avg_arrivals"] == (1200 + 1150) / 2
+    assert result[1]["avg_arrivals"] == (1250 + 1200) / 2

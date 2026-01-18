@@ -123,3 +123,21 @@ async def test_get_airport_wrong_sort_order(service):
     result = await svc.get_airport(5, "wrong")
 
     assert result == {"error": "wrong params"}
+
+@pytest.mark.asyncio
+async def test_get_airport_by_name(service):
+    svc, *_, airport_dao = service
+
+    airport_dao.get_average_month_arrival_by_airport.return_value = [
+        {"month": 1, "avg_arrivals": 1175},
+        {"month": 2, "avg_arrivals": 1225},
+    ]
+
+    result = await svc.get_airport_by_name("ATL")
+
+    assert result == [
+        {"month": 1, "avg_arrivals": 1175},
+        {"month": 2, "avg_arrivals": 1225},
+    ]
+    
+    airport_dao.get_average_month_arrival_by_airport.assert_awaited_once_with("ATL")

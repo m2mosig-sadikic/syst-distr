@@ -119,7 +119,6 @@ def test_airport_ws(test_client):
         assert data[0]["airport"] == "ATL"
 
 def test_invalid_command_ws(test_client):
-    """Test sending a command that does not exist"""
     with test_client.websocket_connect("/ws/number") as ws:
         ws.send_json({"command": "non_existing_command"})
         data = ws.receive_json()
@@ -128,7 +127,6 @@ def test_invalid_command_ws(test_client):
 
 
 def test_invalid_params_ws(test_client):
-    """Test sending a valid command but with wrong parameters"""
     with test_client.websocket_connect("/ws/number") as ws:
         ws.send_json({"command": "airport", "params": {"month": "invalid", "sort_order": 123}})
         data = ws.receive_json()
@@ -137,7 +135,6 @@ def test_invalid_params_ws(test_client):
 
 
 def test_missing_params_ws(test_client):
-    """Test sending a valid command but missing required parameters"""
     with test_client.websocket_connect("/ws/number") as ws:
         ws.send_json({"command": "airport", "params": {"month": 1}}) 
         data = ws.receive_json()

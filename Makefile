@@ -3,20 +3,34 @@ SHELL := /bin/bash
 MINIKUBE_CPUS ?= 4
 MINIKUBE_MEM  ?= 8192
 
-BACKEND_IMAGE   ?= backend:latest
-FRONTEND_IMAGE  ?= frontend:latest
-PRODUCER_IMAGE ?= producer:latest
-CONSUMER_IMAGE ?= consumer:latest
-DB_INIT_IMAGE ?= db_init:latest
+# ima
+PROJECT_ID ?= flight-analyser-365423
+REGION ?= europe-west1
+ZONE ?= europe-west1-b
+REPO ?= flight-analyser
+
+REGISTRY := $(REGION)-docker.pkg.dev/$(PROJECT_ID)/$(REPO)
+
+BACKEND_IMAGE   := $(REGISTRY)/backend:latest
+FRONTEND_IMAGE  := $(REGISTRY)/frontend:latest
+PRODUCER_IMAGE  := $(REGISTRY)/producer:latest
+CONSUMER_IMAGE  := $(REGISTRY)/consumer:latest
+DB_INIT_IMAGE   := $(REGISTRY)/db_init:latest
+
 
 BACKEND_DIR ?= "./backend"
 FRONTEND_DIR    ?= "./frontend/Flight Analyser-Frontend"
-PRODUCER_DIR ?= "./test_etape1/etape1_Kafka"
-CONSUMER_DIR ?= "./test_etape1/etape2_Dask"
-DB_INIT_DIR ?= "./test_etape1/etape3_MongoDB"
+TRAITEMENT_DIR ?= "./traitement/"
+PRODUCER_DIR ?= "${TRAITEMENT_DIR}etape1_Kafka"
+CONSUMER_DIR ?= "${TRAITEMENT_DIR}etape2_Dask"
+DB_INIT_DIR ?= "${TRAITEMENT_DIR}etape3_MongoDB"
+
+INFRA_DIR ?= "./infra"
 
 NAMESPACE ?= flight-analyser
 K8S_DIR   ?= k8s
+
+
 
 # Variables Monitoring
 MONITORING_NAMESPACE ?= monitoring
@@ -65,27 +79,48 @@ start-minikube:
 	@echo "[Make] Starting minikube..."
 	minikube start --cpus=$(MINIKUBE_CPUS) --memory=$(MINIKUBE_MEM) --driver=docker
 
+
 build-backend:
 	@echo "[Make] Building backend image: $(BACKEND_IMAGE)"
-	docker build -t $(BACKEND_IMAGE) ./backend
+	docker build -t $(BACKEND_IMAGE) $(BACKEND_DIR)
+
+push-backend:
+	docker push $(BACKEND_IMAGE)
 
 build-frontend:
 	@echo "[Make] Building frontend image: $(FRONTEND_IMAGE)"
-	docker build -t $(FRONTEND_IMAGE) $(FRONTEND_DIR)
+	docker build --build-arg REACT_APP_WS_URL=ws://backend-service:8000/ws/number -t $(FRONTEND_IMAGE) $(FRONTEND_DIR)
+
+push-frontend:
+	docker push $(FRONTEND_IMAGE)
 
 build-producer:
 	@echo "[Make] Building producer image: $(PRODUCER_IMAGE)"
 	docker build -t $(PRODUCER_IMAGE) $(PRODUCER_DIR)
 
+push-producer:
+	docker push $(PRODUCER_IMAGE)
+
 build-consumer:
 	@echo "[Make] Building consumer image: $(CONSUMER_IMAGE)"
 	docker build -t $(CONSUMER_IMAGE) $(CONSUMER_DIR)
+
+push-consumer:
+	docker push $(CONSUMER_IMAGE)
 
 build-db-init:
 	@echo "[Make] Building db_init image: $(DB_INIT_IMAGE)"
 	docker build -t $(DB_INIT_IMAGE) $(DB_INIT_DIR)
 
+push-db-init:
+	docker push $(DB_INIT_IMAGE)
+
 build-images: build-backend build-frontend build-producer build-consumer build-db-init
+
+connect-docker-container-regisry:
+	gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin https://europe-west1-docker.pkg.dev
+
+push-images: connect-docker-container-regisry push-backend push-frontend push-producer push-consumer push-db-init
 
 minikube-load:
 	@echo "[Make] Loading images into minikube..."
@@ -99,6 +134,32 @@ deploy:
 	@echo "[Make] Applying k8s manifests in namespace $(NAMESPACE)..."
 	kubectl apply -f $(K8S_DIR)/namespace.yaml || true
 	kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)
+
+get-ip:
+	@ echo "==============================="
+	@ while [[ -z $$IP || $$IP == "<pending>" ]]; do \
+		sleep 1; \
+	 	IP=$$(kubectl get svc -n ${NAMESPACE} | grep frontend-service | awk '{print $$4}'); \
+	  done;\
+	  echo "go to http://$$IP/dashboard"
+
+# test-log:
+# 	echo "waiting for frontend"
+# 	@bash -c '\
+# 	kubectl -n flight-analyser logs -l app=frontend -f > /dev/null & \
+# 	KPID=$$!; \
+# 	while read -r line; do \
+# 	  if echo "$$line" | grep -q "http://localhost:3000/"; then \
+# 	    kill $$KPID; \
+# 	    break; \
+# 	  fi; \
+# 	done < <(kubectl -n flight-analyser logs -l app=frontend -f) \
+	'
+
+start-server: build-images push-images deploy status get-ip
+	
+resume-server: deploy status get-ip
+
 
 undeploy:
 	@echo "[Make] Deleting k8s resources..."
@@ -116,6 +177,18 @@ delete-minikube:
 clean: undeploy stop-minikube delete-minikube
 	@echo "[Make] Removing local images..."
 # 	docker image rm -f $(BACKEND_IMAGE) $(FRONTEND_IMAGE) $(PRODUCER_IMAGE) $(CONSUMER_IMAGE) $(DB_INIT_IMAGE) || true
+
+setup:
+	gcloud auth application-default login
+	cd ${INFRA_DIR}; terraform init; terraform plan; terraform apply
+	gcloud container clusters get-credentials flight-analyser-gke \
+			--zone ${ZONE} \
+  			--project ${PROJECT_ID}
+
+
+unsetup:
+	gcloud container clusters delete flight-analyser-gke --zone ${ZONE}
+
 
 status:
 	kubectl -n $(NAMESPACE) get all || true
@@ -155,6 +228,12 @@ logs-frontend:
 	@echo "[Make] Following logs dask (consumer)"
 	kubectl -n $(NAMESPACE) logs -l app=frontend -f || true
 # 	kubectl -n flight-analyser logs -l app=backend -f || true
+
+# kubectl -n flight-analyser logs -l app=frontend -f | while read -r line; do if [ -n "$(echo $line | grep http://localhost:3000/)" ]; then echo "0"; fi; done
+
+
+# kubectl -n flight-analyser logs -l app=frontend -f | while read -r line; do if [ -n "$(echo $line | grep http://localhost:3000/)" ]; then echo "0"; fi; done
+
 
 
 # SRE =======================================================================================
