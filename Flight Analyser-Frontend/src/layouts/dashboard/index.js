@@ -1,5 +1,5 @@
 // React
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import useFlightStats from "hooks/useFlightStats";
 import useTop10AirportsByMonthWS from "hooks/useTop10AirportsByMonthWS";
 import useAirportFlightsByMonthWS from "hooks/useAirportFlightsByMonthWS";
@@ -8,7 +8,10 @@ import useDayOfWeekFlightsWS from "hooks/useDayOfWeekFlightsWS";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
-import { Card, Select, MenuItem, FormControl } from "@mui/material";
+import Card from "@mui/material/Card";
+import Select from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
 
 // Vision UI Dashboard React components
 import VuiBox from "components/VuiBox";
@@ -31,9 +34,9 @@ import { MdOutlineAirplanemodeInactive } from "react-icons/md";
 import { TbRouteAltRight } from "react-icons/tb";
 
 // Charts
-import LineChart from "examples/Charts/LineCharts/LineChart";
-import BarChart from "examples/Charts/BarCharts/BarChart";
 import { lineChartOptionsDashboard } from "layouts/dashboard/data/lineChartOptions";
+const LineChart = lazy(() => import("examples/Charts/LineCharts/LineChart"));
+const BarChart = lazy(() => import("examples/Charts/BarCharts/BarChart"));
 
 function Dashboard() {
   const { gradients } = colors;
@@ -394,11 +397,13 @@ function Dashboard() {
                         <VuiTypography color="white">Loading...</VuiTypography>
                       </VuiBox>
                     )}
-                    <LineChart
-                      key={`line-chart-${selectedAirport}-${monthlyData.join("-")}`}
-                      lineChartData={lineChartDataDynamic}
-                      lineChartOptions={lineChartOptionsDashboard}
-                    />
+                    <Suspense fallback={<div>Loading Chart...</div>}>
+                      <LineChart
+                        key={`line-chart-${selectedAirport}-${monthlyData.join("-")}`}
+                        lineChartData={lineChartDataDynamic}
+                        lineChartOptions={lineChartOptionsDashboard}
+                      />
+                    </Suspense>
                   </VuiBox>
                 </VuiBox>
               </Card>
@@ -508,12 +513,13 @@ function Dashboard() {
                         <VuiTypography color="white">Loading...</VuiTypography>
                       </VuiBox>
                     )}
-
-                    <BarChart
-                      key={`airport-chart-${selectedMonth}-${airportCategories.join("-")}`}
-                      barChartData={barChartDataDynamic}
-                      barChartOptions={barChartOptionsDynamic}
-                    />
+                    <Suspense fallback={<div>Loading Chart...</div>}>
+                      <BarChart
+                        key={`airport-chart-${selectedMonth}-${airportCategories.join("-")}`}
+                        barChartData={barChartDataDynamic}
+                        barChartOptions={barChartOptionsDynamic}
+                      />
+                    </Suspense>
                   </VuiBox>
                 </VuiBox>
               </Card>

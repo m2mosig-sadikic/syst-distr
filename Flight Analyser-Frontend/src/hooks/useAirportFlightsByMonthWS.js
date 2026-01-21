@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function useAirportFlightsByMonthWS({
   url = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"

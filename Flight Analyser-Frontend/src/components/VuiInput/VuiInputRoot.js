@@ -36,7 +36,7 @@ export default styled(InputBase)(({ theme, ownerState }) => {
   if (error) {
     borderColorValue = inputColors.error;
   } else if (success) {
-    borderColorValue = inputColors.success;
+
   }
 
   // styles for the input with size="small"
