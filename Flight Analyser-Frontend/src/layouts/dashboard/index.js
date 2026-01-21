@@ -42,7 +42,7 @@ function Dashboard() {
   const [selectedAirport, setSelectedAirport] = useState("ATL");
   const [selectedMonth, setSelectedMonth] = useState("January");
 
-  const { stats } = useFlightStats();
+  const { stats } = useFlightStats({ refreshInterval: 5000 });
 
   const months = [
     "January",
@@ -64,6 +64,7 @@ function Dashboard() {
       window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
         ? "ws://127.0.0.1:8000/ws/number"
         : " ws://" + window.location.host + "/ws/number",
+    refreshInterval: 5000,
   });
 
   // Memoize weekly bar chart data
@@ -188,6 +189,7 @@ function Dashboard() {
     selectedMonth,
     sortOrder: "desc",
     topN: 10,
+    refreshInterval: 5000,
   });
 
   const formatNumber = (num) => num.toLocaleString();

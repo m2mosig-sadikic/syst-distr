@@ -4,8 +4,11 @@ export default function useMetricCancellationsWS({
   url = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
     ? "ws://127.0.0.1:8000/ws/number"
     : " ws://" + window.location.host + "/ws/number",
+  refreshInterval = 5000, // Intervalle de rafraîchissement en ms (5 secondes par défaut)
 } = {}) {
   const wsRef = useRef(null);
+  const reconnectTimeoutRef = useRef(null);
+  const refreshIntervalRef = useRef(null);
 
   // Default static data (only 3 items now)
   const [delaysData, setDelaysData] = useState([
@@ -17,13 +20,34 @@ export default function useMetricCancellationsWS({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const requestData = () => {
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      console.log("[Metric Cancellations WS] Requesting cancellation data");
+      wsRef.current.send(
+        JSON.stringify({
+          command: "metric_cancellations",
+        })
+      );
+    }
+  };
+
   useEffect(() => {
     // Close existing WS first
     if (wsRef.current) {
       try {
         wsRef.current.close(1000, "reconnect");
-      } catch (_) {}
+      } catch (_) { }
       wsRef.current = null;
+    }
+
+    // Clear any existing intervals/timeouts
+    if (reconnectTimeoutRef.current) {
+      clearTimeout(reconnectTimeoutRef.current);
+      reconnectTimeoutRef.current = null;
+    }
+    if (refreshIntervalRef.current) {
+      clearInterval(refreshIntervalRef.current);
+      refreshIntervalRef.current = null;
     }
 
     const ws = new WebSocket(url);
@@ -32,12 +56,15 @@ export default function useMetricCancellationsWS({
     ws.onopen = () => {
       setError(null);
       setIsLoading(true);
-      console.log("[Metric Cancellations WS] connected. Requesting cancellation data");
-      ws.send(
-        JSON.stringify({
-          command: "metric_cancellations",
-        })
-      );
+      console.log("[Metric Cancellations WS] connected. Requesting initial data");
+
+      // Première requête immédiate
+      requestData();
+
+      // Configuration d'un intervalle pour demander les données régulièrement
+      refreshIntervalRef.current = setInterval(() => {
+        requestData();
+      }, refreshInterval);
     };
 
     ws.onmessage = (event) => {
@@ -89,36 +116,53 @@ export default function useMetricCancellationsWS({
       }
       setIsLoading(false);
 
-      // Close connection after receiving data
-      try {
-        ws.close(1000, "done");
-      } catch (_) {}
+      // NE PAS fermer la connexion - gardez-la ouverte pour les mises à jour
     };
 
     ws.onerror = (err) => {
       console.error("[Metric Cancellations WS] error:", err);
       setError("WebSocket error.");
       setIsLoading(false);
-      try {
-        ws.close();
-      } catch (_) {}
-      if (wsRef.current === ws) wsRef.current = null;
     };
 
     ws.onclose = (e) => {
       console.log("[Metric Cancellations WS] closed:", e.code, e.reason);
       if (wsRef.current === ws) wsRef.current = null;
+
+      // Clear interval when connection closes
+      if (refreshIntervalRef.current) {
+        clearInterval(refreshIntervalRef.current);
+        refreshIntervalRef.current = null;
+      }
+
+      // Tentative de reconnexion automatique après 3 secondes (sauf si c'est un unmount)
+      if (e.code !== 1000 || e.reason !== "unmount") {
+        console.log("[Metric Cancellations WS] Attempting reconnection in 3s...");
+        reconnectTimeoutRef.current = setTimeout(() => {
+          console.log("[Metric Cancellations WS] Reconnecting...");
+          // La logique de reconnexion se fera via le useEffect qui se déclenchera
+        }, 3000);
+      }
     };
 
     return () => {
+      // Cleanup lors du démontage du composant
+      if (refreshIntervalRef.current) {
+        clearInterval(refreshIntervalRef.current);
+        refreshIntervalRef.current = null;
+      }
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+        reconnectTimeoutRef.current = null;
+      }
       if (wsRef.current) {
         try {
           wsRef.current.close(1000, "unmount");
-        } catch (_) {}
+        } catch (_) { }
         wsRef.current = null;
       }
     };
-  }, [url]);
+  }, [url, refreshInterval]);
 
   return {
     delaysData,

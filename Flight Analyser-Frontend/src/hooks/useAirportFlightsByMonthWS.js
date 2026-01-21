@@ -18,7 +18,7 @@ export default function useAirportFlightsByMonthWS({
     if (wsRef.current) {
       try {
         wsRef.current.close(1000, "reconnect");
-      } catch (_) {}
+      } catch (_) { }
       wsRef.current = null;
     }
 
@@ -73,7 +73,7 @@ export default function useAirportFlightsByMonthWS({
       setIsLoading(false);
       try {
         ws.close();
-      } catch (_) {}
+      } catch (_) { }
       if (wsRef.current === ws) wsRef.current = null;
     };
 
@@ -91,7 +91,7 @@ export default function useAirportFlightsByMonthWS({
       if (wsRef.current) {
         try {
           wsRef.current.close(1000, "unmount");
-        } catch (_) {}
+        } catch (_) { }
         wsRef.current = null;
       }
     };

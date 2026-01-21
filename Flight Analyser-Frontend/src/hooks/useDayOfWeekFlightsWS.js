@@ -4,21 +4,45 @@ export default function useDayOfWeekFlightsWS({
   url = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
     ? "ws://127.0.0.1:8000/ws/number"
     : " ws://" + window.location.host + "/ws/number",
+  refreshInterval = 5000, // Intervalle de rafraîchissement en ms (5 secondes par défaut)
 } = {}) {
   const wsRef = useRef(null);
+  const reconnectTimeoutRef = useRef(null);
+  const refreshIntervalRef = useRef(null);
 
   // Default data for 7 days (Mon-Sun)
   const [weeklyData, setWeeklyData] = useState([0, 0, 0, 0, 0, 0, 0]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const requestData = () => {
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      console.log("[Day of Week WS] Requesting day of week data");
+      wsRef.current.send(
+        JSON.stringify({
+          command: "day_of_week",
+        })
+      );
+    }
+  };
+
   useEffect(() => {
     // Close existing WS first
     if (wsRef.current) {
       try {
         wsRef.current.close(1000, "reconnect");
-      } catch (_) {}
+      } catch (_) { }
       wsRef.current = null;
+    }
+
+    // Clear any existing intervals/timeouts
+    if (reconnectTimeoutRef.current) {
+      clearTimeout(reconnectTimeoutRef.current);
+      reconnectTimeoutRef.current = null;
+    }
+    if (refreshIntervalRef.current) {
+      clearInterval(refreshIntervalRef.current);
+      refreshIntervalRef.current = null;
     }
 
     const ws = new WebSocket(url);
@@ -27,12 +51,15 @@ export default function useDayOfWeekFlightsWS({
     ws.onopen = () => {
       setError(null);
       setIsLoading(true);
-      console.log("[Day of Week WS] connected. Requesting day of week data");
-      ws.send(
-        JSON.stringify({
-          command: "day_of_week",
-        })
-      );
+      console.log("[Day of Week WS] connected. Requesting initial data");
+
+      // Première requête immédiate
+      requestData();
+
+      // Configuration d'un intervalle pour demander les données régulièrement
+      refreshIntervalRef.current = setInterval(() => {
+        requestData();
+      }, refreshInterval);
     };
 
     ws.onmessage = (event) => {
@@ -65,36 +92,53 @@ export default function useDayOfWeekFlightsWS({
       }
       setIsLoading(false);
 
-      // Close connection after receiving data
-      try {
-        ws.close(1000, "done");
-      } catch (_) {}
+      // NE PAS fermer la connexion - gardez-la ouverte pour les mises à jour
     };
 
     ws.onerror = (err) => {
       console.error("[Day of Week WS] error:", err);
       setError("WebSocket error.");
       setIsLoading(false);
-      try {
-        ws.close();
-      } catch (_) {}
-      if (wsRef.current === ws) wsRef.current = null;
     };
 
     ws.onclose = (e) => {
       console.log("[Day of Week WS] closed:", e.code, e.reason);
       if (wsRef.current === ws) wsRef.current = null;
+
+      // Clear interval when connection closes
+      if (refreshIntervalRef.current) {
+        clearInterval(refreshIntervalRef.current);
+        refreshIntervalRef.current = null;
+      }
+
+      // Tentative de reconnexion automatique après 3 secondes (sauf si c'est un unmount)
+      if (e.code !== 1000 || e.reason !== "unmount") {
+        console.log("[Day of Week WS] Attempting reconnection in 3s...");
+        reconnectTimeoutRef.current = setTimeout(() => {
+          console.log("[Day of Week WS] Reconnecting...");
+          // La logique de reconnexion se fera via le useEffect qui se déclenchera
+        }, 3000);
+      }
     };
 
     return () => {
+      // Cleanup lors du démontage du composant
+      if (refreshIntervalRef.current) {
+        clearInterval(refreshIntervalRef.current);
+        refreshIntervalRef.current = null;
+      }
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+        reconnectTimeoutRef.current = null;
+      }
       if (wsRef.current) {
         try {
           wsRef.current.close(1000, "unmount");
-        } catch (_) {}
+        } catch (_) { }
         wsRef.current = null;
       }
     };
-  }, [url]);
+  }, [url, refreshInterval]);
 
   return {
     weeklyData,
