@@ -22,10 +22,11 @@ export default function useTop10AirportsByMonthWS({
   selectedMonth = "January",
   sortOrder = "desc",
   topN = 10,
-  refreshInterval = 5000, // Intervalle de rafraîchissement pour le mois actuel
+  refreshInterval = 5000,
 } = {}) {
   const wsRef = useRef(null);
   const refreshIntervalRef = useRef(null);
+  const currentMonthRef = useRef(null); // Stocke le mois actuel pour l'intervalle
 
   const [airportCategories, setAirportCategories] = useState([
     "ATL",
@@ -50,19 +51,10 @@ export default function useTop10AirportsByMonthWS({
     return MONTH_TO_NUMBER[selectedMonth] ?? 1;
   }, [selectedMonth]);
 
-  const requestData = (month) => {
-    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-      console.log("[Top10 WS] Requesting month:", month);
-      wsRef.current.send(
-        JSON.stringify({
-          command: "airport",
-          params: { month, sort_order: sortOrder },
-        })
-      );
-    }
-  };
-
   const connectAndRequest = (month) => {
+    // Mettre à jour la ref avec le mois actuel
+    currentMonthRef.current = month;
+
     // Clear any existing interval first
     if (refreshIntervalRef.current) {
       clearInterval(refreshIntervalRef.current);
@@ -85,12 +77,25 @@ export default function useTop10AirportsByMonthWS({
       setIsLoading(true);
       console.log("[Top10 WS] connected. Requesting month:", month);
 
+      // Fonction pour envoyer la requête
+      const sendRequest = () => {
+        if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+          console.log("[Top10 WS] Requesting month:", currentMonthRef.current);
+          wsRef.current.send(
+            JSON.stringify({
+              command: "airport",
+              params: { month: currentMonthRef.current, sort_order: sortOrder },
+            })
+          );
+        }
+      };
+
       // Première requête immédiate
-      requestData(month);
+      sendRequest();
 
       // Configuration d'un intervalle pour rafraîchir les données du même mois
       refreshIntervalRef.current = setInterval(() => {
-        requestData(month);
+        sendRequest();
       }, refreshInterval);
     };
 
@@ -105,7 +110,7 @@ export default function useTop10AirportsByMonthWS({
         return;
       }
 
-      console.log("[Top10 WS] received:", data);
+      console.log("[Top10 WS] received data for month:", currentMonthRef.current, data);
 
       if (Array.isArray(data) && data.length > 0) {
         const top = data.slice(0, topN);
@@ -114,11 +119,14 @@ export default function useTop10AirportsByMonthWS({
 
         setAirportCategories(categories);
         setAirportValues(values);
+      } else {
+        // Si pas de données, afficher un message
+        console.warn("[Top10 WS] No data received for month:", currentMonthRef.current);
+        setAirportCategories([]);
+        setAirportValues([]);
       }
 
       setIsLoading(false);
-
-      // NE PAS fermer la connexion - la garder ouverte pour les rafraîchissements
     };
 
     ws.onerror = (err) => {
