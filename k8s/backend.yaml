@@ -12,15 +12,20 @@ spec:
     metadata:
       labels:
         app: backend
+      # --- SECTION AJOUTÉE POUR LE SRE ---
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8000"
+      # ----------------------------------
     spec:
       containers:
         - name: backend
-          image: europe-west1-docker.pkg.dev/flight-analyser-365423/flight-analyser/backend:latest
+          image: europe-west1-docker.pkg.dev/flight-analyser-365424/flight-analyser/backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
           env:
-            # changed: use names the backend code expects
             - name: MONGO_URI
               value: "mongodb://mongodb-headless:27017/"
             - name: MONGO_DB
@@ -70,10 +75,13 @@ kind: Service
 metadata:
   name: backend-service
   namespace: flight-analyser
+  labels:
+    app: backend
 spec:
   selector:
     app: backend
   ports:
-    - port: 8000
+    - name: metrics
+      port: 8000
       targetPort: 8000
   type: ClusterIP

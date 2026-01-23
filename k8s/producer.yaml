@@ -24,7 +24,7 @@ spec:
             ]
       containers:
         - name: producer
-          image: europe-west1-docker.pkg.dev/flight-analyser-365423/flight-analyser/producer:latest
+          image: europe-west1-docker.pkg.dev/flight-analyser-365424/flight-analyser/producer:latest
           imagePullPolicy: Always
           envFrom:
             - configMapRef:

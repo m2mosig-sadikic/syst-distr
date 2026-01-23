@@ -4,7 +4,7 @@ MINIKUBE_CPUS ?= 4
 MINIKUBE_MEM  ?= 8192
 
 # ima
-PROJECT_ID ?= flight-analyser-365423
+PROJECT_ID ?= flight-analyser-365424
 REGION ?= europe-west1
 ZONE ?= europe-west1-b
 REPO ?= flight-analyser
@@ -187,7 +187,7 @@ setup:
 
 
 unsetup:
-	gcloud container clusters delete flight-analyser-gke --zone ${ZONE}
+	gcloud container clusters delete flight-analyser-gke --zone ${ZONE} --project ${PROJECT_ID}
 
 
 status:
@@ -238,6 +238,8 @@ logs-frontend:
 
 # SRE =======================================================================================
 
+.PHONY: install-sre-tools deploy-sre undeploy-sre port-forward-sre status-sre start-server-sre resume-server-sre start-all-sre stop-all-sre
+
 # Installation de Helm et ajout du repo
 install-sre-tools:
 	@echo "[Make] Adding Prometheus Helm repo..."
@@ -258,6 +260,13 @@ deploy-sre: install-sre-tools
 	@echo "[Make] Applying Exporters and Monitors..."
 	kubectl apply -f k8s/sre/ || true
 
+# Suppression de la partie SRE
+undeploy-sre:
+	@echo "[Make] Deleting SRE Stack and manifests..."
+	helm uninstall $(HELM_RELEASE_NAME) --namespace $(MONITORING_NAMESPACE) || true
+	kubectl delete -f k8s/sre/ --ignore-not-found || true
+	kubectl delete ns $(MONITORING_NAMESPACE) --ignore-not-found || true
+
 
 # Port-forward pour SRE
 port-forward-sre:
@@ -276,3 +285,15 @@ status-sre:
 
 # Lance l'appli ET le monitoring
 start-all: start deploy-sre port-forward-sre
+
+# Build, Push, Deploy App + Deploy SRE + Port Forward
+start-server-sre: build-images push-images deploy deploy-sre status status-sre get-ip port-forward-sre
+
+# Deploy App + Deploy SRE + Port Forward (sans rebuild/push)
+resume-server-sre: deploy deploy-sre status status-sre get-ip port-forward-sre
+
+# Alias pour tout démarrer (version minikube)
+start-all-sre: start deploy-sre port-forward-sre
+
+# Arrêter tout (App + SRE)
+stop-all-sre: undeploy undeploy-sre

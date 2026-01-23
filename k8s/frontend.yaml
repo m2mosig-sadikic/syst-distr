@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: europe-west1-docker.pkg.dev/flight-analyser-365423/flight-analyser/frontend:latest
+          image: europe-west1-docker.pkg.dev/flight-analyser-365424/flight-analyser/frontend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 3000

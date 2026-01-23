@@ -45,7 +45,7 @@ metadata:
   name: mongodb-monitor
   namespace: monitoring 
   labels:
-    release: monitoring-stack 
+    release: monitoring-stack
 spec:
   selector:
     matchLabels:
