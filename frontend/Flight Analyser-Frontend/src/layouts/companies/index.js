@@ -27,7 +27,9 @@ function Companies() {
         onTimeData,
         isLoading,
         isConnected
-    } = useCarrierStats();
+    } = useCarrierStats({
+        refreshInterval: 5000
+    });
 
     // Format data for most punctual airlines (lowest delayed_pct)
     const formatPunctualData = (data) => {

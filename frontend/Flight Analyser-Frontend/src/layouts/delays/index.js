@@ -24,6 +24,7 @@ function Delays() {
       window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
         ? "ws://127.0.0.1:8000/ws/number"
         : " ws://" + window.location.host + "/ws/number",
+    refreshInterval: 5000,
   });
 
   const total = delaysData.reduce((sum, d) => sum + d.value, 0);
