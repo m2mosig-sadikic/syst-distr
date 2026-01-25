@@ -1,4 +1,4 @@
-from backend.app.core.metrics import WS_MESSAGES_TOTAL
+from app.core.metrics import WS_MESSAGES_TOTAL
 from fastapi import WebSocket
 from app.core.logger import logger
 
