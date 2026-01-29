@@ -4,20 +4,53 @@
 
 ```bash
 # optionnal
-mkdir -p test_etape1
+mkdir -p traitement
 mkdir -p backend
 mkdir -p frontend
 
-git --work-tree=test_etape1 checkout test_etape1 -- .
+git --work-tree=traitement checkout traitement -- .
 git --work-tree=backend checkout backend -- .
 git --work-tree=frontend checkout frontend -- .
 ```
 
+## get started with k8s and google cloud platform
+### Pre-requisite
+
+1. Install google-cloud-sdk
+2. Install terraform
+3. Install kubectl
+4. have docker
+
+### With makefile
+
+to start:
+```bash
+make setup # optionnal if gcp is already launched
+make start-server
+```
+
+this will do the following step:
+
+1. authenticate thanks to gcloudauth
+2. setup terraform
+3. build the images
+4. push the images
+5. deploy with kubectl
+6. show the ip of the frontend
+
+to undeploy:
+```bash
+make undeploy
+make unsetup # optionnal if you want to rerun later
+```
+
+
+
 ## get startted with k8s local deployment
 
-## Pre-requisites:
+### Pre-requisites
 
-1. Install Minikube and kubectl if not already installed.
+1. Install Minikube,kubectl and docker if not already installed.
 2. Start Minikube
 
 ### With makefile
