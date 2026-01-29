@@ -46,7 +46,11 @@ help:
 	@echo "  make start           		# start minikube, build images, load and deploy" #and port-forward"
 	@echo "  make stop            		# undeploy stop minikube"
 	@echo "  make start-minikube  		# start minikube"
+	@echo "  make start-server"			# start the application on gcp
+	@echo "  make setup"				# connect to gcp and init terraform
+	@echo "  make unsetup"				# unplug the application from gcp
 	@echo "  make build-images    		# build backend and frontend docker images"
+	@echo "  make push-images"			# push the images to the container registry
 	@echo "  make minikube-load   		# load images into minikube"
 	@echo "  make deploy          		# kubectl apply -n $(NAMESPACE) -f $(K8S_DIR)/"
 	@echo "  make undeploy        		# kubectl delete -f $(K8S_DIR)/ (and delete namespace)"
