@@ -10,7 +10,7 @@ import os
 DATASET_PATH = "./dataset/2007.csv"
 TOPIC_NAME = os.getenv("TOPIC_NAME")
 BOOTSTRAP_SERVERS= os.getenv("BOOTSTRAP_SERVERS")
-CHUNK_SIZE = 200
+CHUNK_SIZE = 1000
 OFFSET_FILE = "producer_offset.txt"
 MESSAGE_DELAY = 1  # secondes entre deux messages
 

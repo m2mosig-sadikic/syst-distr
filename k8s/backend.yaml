@@ -48,7 +48,7 @@ spec:
               cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "200m"
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

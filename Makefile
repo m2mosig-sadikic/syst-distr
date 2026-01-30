@@ -258,6 +258,9 @@ deploy-sre: install-sre-tools
 		--create-namespace \
 		--set prometheus.prometheusSpec.serviceMonitorSelectorNilUsesHelmValues=false \
 		--set grafana.adminPassword=admin \
+		--set prometheus.prometheusSpec.resources.requests.cpu=50m \
+		--set prometheus.prometheusSpec.resources.requests.memory=256Mi \
+		--set prometheus.prometheusSpec.resources.limits.memory=512Mi \
 		--set grafana.persistence.enabled=true \
 		--set grafana.persistence.storageClassName=standard \
 		--set grafana.persistence.size=2Gi
