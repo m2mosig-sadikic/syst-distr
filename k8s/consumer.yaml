@@ -24,7 +24,7 @@ spec:
             ]
       containers:
         - name: consumer
-          image: europe-west1-docker.pkg.dev/flight-analyser-365423/flight-analyser/consumer:latest
+          image: europe-west1-docker.pkg.dev/flight-analyser-365424/flight-analyser/consumer:latest
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
@@ -32,10 +32,10 @@ spec:
           resources:
             requests:
               memory: "512Mi"
-              cpu: "250m"
+              cpu: "150m"
             limits:
               memory: "1Gi"
-              cpu: "500m"
+              cpu: "300m"
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

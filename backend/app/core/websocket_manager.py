@@ -1,3 +1,4 @@
+from app.core.metrics import WS_MESSAGES_TOTAL
 from fastapi import WebSocket
 from app.core.logger import logger
 
@@ -16,6 +17,7 @@ class WebsocketManager:
         for ws in self.connections[:]:
             try:
                 await ws.send_json(message)
+                WS_MESSAGES_TOTAL.inc() # SRE : On compte un message envoyé
             except:
                 logger.warning("WebsocketManager.broadcast : Connection lost durring broadcast")
                 await self.disconnect(ws)

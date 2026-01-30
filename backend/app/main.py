@@ -17,13 +17,17 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
+# sre
+from prometheus_fastapi_instrumentator import Instrumentator
+from prometheus_client import Histogram, Counter
 
-
+from app.core.metrics import PIPELINE_LATENCY, WS_MESSAGES_TOTAL, WS_ERRORS_TOTAL
 
 
 
 app = FastAPI()
 
+Instrumentator().instrument(app).expose(app)
 
 app.add_middleware(
     CORSMiddleware,
@@ -62,12 +66,16 @@ taskmanger_fonctionality_dict={
     "day_of_week":day_of_week_websocket_manager,
     "carriers":carriers_websocket_manager,
     "airport":airport_websocket_manager,
-    "airport_by_name":airport_by_name_websocket_manager
+    "airport_by_name":airport_by_name_websocket_manager,
+    "latency_metric":PIPELINE_LATENCY,
+    "counter_metric":WS_MESSAGES_TOTAL,
+    "error_metric":WS_ERRORS_TOTAL
 }
 
-number_websocket_controller=NumberWebsocketController(taskmanger_fonctionality_dict)
+number_websocket_controller = NumberWebsocketController(taskmanger_fonctionality_dict)
 
 app.include_router(number_websocket_controller.api_router,prefix="/ws")
 
 #app.mount("/", StaticFiles(directory="build", html=True), name="frontend")
+
 

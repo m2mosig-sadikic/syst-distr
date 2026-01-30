@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: backend-monitor
+  namespace: flight-analyser
+  labels:
+    release: monitoring-stack
+spec:
+  selector:
+    matchLabels:
+      app: backend
+  namespaceSelector:
+    matchNames:
+      - flight-analyser
+  endpoints:
+  - port: metrics
+    path: /metrics
+    interval: 15s

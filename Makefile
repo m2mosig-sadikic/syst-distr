@@ -4,7 +4,7 @@ MINIKUBE_CPUS ?= 4
 MINIKUBE_MEM  ?= 8192
 
 # ima
-PROJECT_ID ?= flight-analyser-365423
+PROJECT_ID ?= flight-analyser-365424
 REGION ?= europe-west1
 ZONE ?= europe-west1-b
 REPO ?= flight-analyser
@@ -32,7 +32,14 @@ K8S_DIR   ?= k8s
 
 
 
-.PHONY: help start start-minikube build-images build-backend build-frontend minikube-load deploy undeploy stop-minikube delete-minikube clean status port-forward logs stop
+# Variables Monitoring
+MONITORING_NAMESPACE ?= monitoring
+HELM_RELEASE_NAME    ?= monitoring-stack
+K8S_SRE_DIR          ?= k8s/sre
+
+.PHONY: help start start-minikube build-images build-backend build-frontend minikube-load deploy undeploy 	\
+		stop-minikube delete-minikube clean status port-forward logs stop  \
+		install-sre-tools deploy-sre port-forward-sre status-sre
 
 help:
 	@echo "Usage:"
@@ -184,7 +191,7 @@ setup:
 
 
 unsetup:
-	gcloud container clusters delete flight-analyser-gke --zone ${ZONE}
+	gcloud container clusters delete flight-analyser-gke --zone ${ZONE} --project ${PROJECT_ID}
 
 
 status:
@@ -195,7 +202,7 @@ port-forward:
 	# wait for at least one frontend pod to be ready, then port-forward; tolerate failure so make doesn't abort
 	kubectl -n $(NAMESPACE) wait --for=condition=ready pod -l app=frontend --timeout=120s >/dev/null 2>&1 || true
 	@echo "[Make] Port-forwarding frontend svc to localhost:3000 (will keep running until you stop it)..."
-	-kubectl -n $(NAMESPACE) port-forward svc/frontend-service 3000:3000
+	kubectl -n $(NAMESPACE) port-forward service/frontend-service 3000:80
 
 logs-zookeeper:
 	@echo "[Make] Following logs dask (consumer)"
@@ -228,3 +235,72 @@ logs-frontend:
 
 # kubectl -n flight-analyser logs -l app=frontend -f | while read -r line; do if [ -n "$(echo $line | grep http://localhost:3000/)" ]; then echo "0"; fi; done
 
+
+# kubectl -n flight-analyser logs -l app=frontend -f | while read -r line; do if [ -n "$(echo $line | grep http://localhost:3000/)" ]; then echo "0"; fi; done
+
+
+
+# SRE =======================================================================================
+
+.PHONY: install-sre-tools deploy-sre undeploy-sre port-forward-sre status-sre start-server-sre resume-server-sre start-all-sre stop-all-sre
+
+# Installation de Helm et ajout du repo
+install-sre-tools:
+	@echo "[Make] Adding Prometheus Helm repo..."
+	helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+	helm repo update
+
+# Déploiement de la stack Prometheus/Grafana + Exporters
+deploy-sre: install-sre-tools
+	@echo "[Make] Deploying SRE Stack (Prometheus + Grafana)..."
+	helm upgrade --install $(HELM_RELEASE_NAME) prometheus-community/kube-prometheus-stack \
+		--namespace $(MONITORING_NAMESPACE) \
+		--create-namespace \
+		--set prometheus.prometheusSpec.serviceMonitorSelectorNilUsesHelmValues=false \
+		--set grafana.adminPassword=admin \
+		--set prometheus.prometheusSpec.resources.requests.cpu=50m \
+		--set prometheus.prometheusSpec.resources.requests.memory=256Mi \
+		--set prometheus.prometheusSpec.resources.limits.memory=512Mi \
+		--set grafana.persistence.enabled=true \
+		--set grafana.persistence.storageClassName=standard \
+		--set grafana.persistence.size=2Gi
+	@echo "[Make] Applying Exporters and Monitors..."
+	kubectl apply -f k8s/sre/ || true
+
+# Suppression de la partie SRE
+undeploy-sre:
+	@echo "[Make] Deleting SRE Stack and manifests..."
+	helm uninstall $(HELM_RELEASE_NAME) --namespace $(MONITORING_NAMESPACE) || true
+	kubectl delete -f k8s/sre/ --ignore-not-found || true
+	kubectl delete ns $(MONITORING_NAMESPACE) --ignore-not-found || true
+
+
+# Port-forward pour SRE
+port-forward-sre:
+	@echo "[Make] Waiting for Prometheus..."
+	# On attend le pod avec le label spécifique à l'opérateur
+	kubectl -n monitoring wait --for=condition=ready pod -l prometheus=monitoring-stack-kube-prom-prometheus --timeout=120s || true
+	kubectl -n monitoring port-forward svc/monitoring-stack-kube-prom-prometheus 9090:9090 &
+	
+	@echo "[Make] Waiting for Grafana..."
+	kubectl -n monitoring wait --for=condition=ready pod -l app.kubernetes.io/name=grafana --timeout=120s || true
+	# Le nom du service généré par Helm est monitoring-stack-grafana (port 80 par défaut)
+	kubectl -n monitoring port-forward svc/monitoring-stack-grafana 4000:80 &
+
+status-sre:
+	kubectl -n $(MONITORING_NAMESPACE) get pods,svc
+
+# Lance l'appli ET le monitoring
+start-all: start deploy-sre port-forward-sre
+
+# Build, Push, Deploy App + Deploy SRE + Port Forward
+start-server-sre: build-images push-images deploy deploy-sre status status-sre get-ip port-forward-sre
+
+# Deploy App + Deploy SRE + Port Forward (sans rebuild/push)
+resume-server-sre: deploy deploy-sre status status-sre get-ip port-forward-sre
+
+# Alias pour tout démarrer (version minikube)
+start-all-sre: start deploy-sre port-forward-sre
+
+# Arrêter tout (App + SRE)
+stop-all-sre: undeploy undeploy-sre

@@ -1,0 +1,58 @@
+# 1. L'Exporter (Le traducteur)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-exporter
+  namespace: flight-analyser
+spec:
+  selector:
+    matchLabels:
+      app: mongodb-exporter
+  template:
+    metadata:
+      labels:
+        app: mongodb-exporter
+    spec:
+      containers:
+      - name: mongodb-exporter
+        image: bitnami/mongodb-exporter:latest
+        args: 
+          - --mongodb.uri=mongodb://mongodb.flight-analyser.svc.cluster.local:27017
+          - --collect-all  
+          - --compatible-mode 
+        ports:
+        - containerPort: 9216
+---
+# 2. Le Service (Pour rendre l'exporter joignable)
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-exporter
+  namespace: flight-analyser
+  labels:
+    app: mongodb-exporter
+spec:
+  ports:
+  - name: metrics
+    port: 9216
+  selector:
+    app: mongodb-exporter
+---
+# 3. Le ServiceMonitor (Le pont vers Prometheus)
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mongodb-monitor
+  namespace: monitoring 
+  labels:
+    release: monitoring-stack
+spec:
+  selector:
+    matchLabels:
+      app: mongodb-exporter
+  namespaceSelector:
+    matchNames:
+    - flight-analyser 
+  endpoints:
+  - port: metrics
+    interval: 30s

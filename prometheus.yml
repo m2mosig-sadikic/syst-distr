@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 60s  # fréquence de scrap des métriques
+
+remote_write:
+  - url: https://prometheus-prod-65-prod-eu-west-2.grafana.net/api/prom/push
+    basic_auth:
+      username: 2756135
+      password: TOKEN_SUPPRIME
+
+scrape_configs:
+  # Scraper Prometheus lui-même
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Scraper Kafka Exporter (ajout important)
+  - job_name: 'kafka'
+    static_configs:
+      - targets: ['kafka-exporter:9308']
