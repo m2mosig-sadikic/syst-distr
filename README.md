@@ -29,7 +29,7 @@ make setup # optionnal if gcp is already launched
 make start-server
 ```
 
-this will do the following step:
+this will do the following steps:
 
 1. authenticate thanks to gcloudauth
 2. setup terraform
@@ -44,6 +44,31 @@ make undeploy
 make unsetup # optionnal if you want to rerun later
 ```
 
+### With the SRE part
+
+to start:
+```bash
+make setup # optionnal if gcp is already launched
+make start-server-sre
+```
+
+This will do the following steps:
+
+1. authenticate thanks to gcloudauth
+2. setup terraform
+3. build the images
+4. push the images
+5. deploy the application with kubectl
+6. deploy the SRE stack with Helm (Prometheus & Grafana)
+7. show the ip of the frontend
+8. establish port-forwarding for Grafana and Prometheus access
+
+to undeploy:
+```bash
+make stop-all-sre
+kill $(lsof -t -i:9090 -i:4000) # to kill the port-forward for prometheus and grafana
+make unsetup # optionnal if you want to rerun later
+```
 
 
 ## get startted with k8s local deployment
